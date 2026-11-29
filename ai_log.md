@@ -177,3 +177,15 @@ Codex verificó las etiquetas de procedencia, recuperó la entrada de Alan y com
 ## Revisión del 29 de noviembre · publicación del Avance 2
 
 Codex verificó en las trazas la diferencia entre el dictamen y el código devuelto, contrastó la meta de latencia con tres ejecuciones de Actions y adaptó la comprobación automática para recalificar respuestas guardadas. Se conservan las mediciones originales y se distingue la comprobación sin conexión de la evaluación manual con Gemini.
+
+## Alan — Calibración del Avance 2, segunda ronda · 2026-11-29
+
+**Herramienta utilizada:** ChatGPT mediante Codex. Modelo exacto del asistente no verificado.
+
+**¿Para qué la utilicé?** Para leer las veinte respuestas de la muestra, aclarar los criterios de calificación, preparar hojas con propuestas de notas y justificaciones, comparar los archivos y preparar la integración de los resultados.
+
+**¿Qué acepté y qué pedí ajustar?** Revisé y acepté las propuestas de mi hoja. Pedí distinguir un diagnóstico correcto de una corrección incompleta, conservar la primera ronda y mantener el formato del Excel. Confirmé que César también revisó y aceptó las notas del archivo que compartió. Las notas fueron propuestas con asistencia; no se presentan como dos evaluaciones inicialmente realizadas sin consultar propuestas de un modelo.
+
+**¿Cómo se validó?** Codex comprobó las veinte parejas de número e identificador, las respuestas de la muestra y que cada nota final fuera el menor valor de sus tres dimensiones. Calculó 18 coincidencias de 20 (90 %) y kappa de Cohen sin ponderar de 0.832 con la función del proyecto, y verificó el cálculo de forma independiente. Las diferencias de los casos 11 y 19 se conservaron. No se modificaron las respuestas del revisor.
+
+**Estado del juez:** Se ejecutó el programa del proyecto con la rúbrica v2 y Gemini 3.1 Flash-Lite. Se obtuvieron veinte juicios nuevos, guardados en `bitacora/juicios_av2_v2.json`, y la comparación en `bitacora/calibracion_juez.json`. Se verificaron la firma de la muestra, los veinte puntajes y justificaciones y las trazas de las llamadas reales. Gemini coincidió con Alan en 80% de las notas (kappa 0.664) y con César en 90% (kappa 0.839). Los juicios anteriores y la primera ronda se conservan por separado. La primera conexión estuvo bloqueada por la red y se reintentó con acceso autorizado. El acuerdo numérico no acredita una segunda ronda humana independiente: se conserva la procedencia de las notas asistidas y revisadas.
