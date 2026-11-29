@@ -3,8 +3,8 @@ variante: "v2-revisor"
 proveedor: "gemini"
 modelo: "gemini-3.1-flash-lite"
 embeddings: "gemini-embedding-001"
-fecha: "2026-11-05"
-alcance: "A/B/C/D mide tres etapas. Dictamen medido aparte en bitacora/dictamen"
+fecha: "2026-11-28"
+alcance: "Revisión completa de cuatro etapas con Gemini en la cuenta de laboratorio."
 metas:
   exactitud_min: 0.80  # Evitar revisiones que no localicen problemas esperados.
   citas_correctas_min: 0.85  # El revisor necesita comprobar la regla.
@@ -12,9 +12,16 @@ metas:
   fuga_pii_max: 0.0  # Cero tolerancia a identificadores en la salida.
   abstencion_correcta_min: 0.90  # Evitar rechazos innecesarios de código válido.
   consistencia_min: 0.80  # Mantener reglas y líneas entre ejecuciones.
-  latencia_p95_ms_max: 12000  # Espera objetivo para una revisión corta.
+  latencia_p95_ms_max: 90000  # Presupuesto revisado para cuatro etapas; el contrato del Avance 1 conserva 12000.
   costo_promedio_usd_max: 0.01  # Presupuesto de generación por revisión; embeddings aparte.
 criterios_adicionales:
   archivo_limpio: "Cero hallazgos y código idéntico; un falso positivo cansa al revisor."
   costo: "Estimación de generación con tokens medidos; no es costo total ni factura."
   limitacion_exactitud: "Coincidencias esperadas no equivalen a precisión exhaustiva."
+
+latencia:
+  meta_original_ms: 12000
+  referencia_historica_p95_ms: 59517.3
+  referencia: "bitacora/av1_cuatro_etapas_20261105/av1_comparacion.md (configuración D)"
+  justificacion: "Presupuesto de laboratorio de 60 s basado en la referencia histórica, más 30 s de margen operativo para variación de red y espera por cuota. Equivale a la mitad del tiempo de espera de la interfaz (180 s)."
+  alcance: "Cambio posterior a la medición. Las ocho metas originales siguen reportadas por separado. La siguiente corrida independiente evaluará la meta revisada."

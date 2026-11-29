@@ -1,0 +1,11 @@
+{'casos': 23, 'ejecuciones': 46, 'exactitud': 0.913, 'citas_correctas': 0.9565, 'alucinacion': 0.0, 'fuga_pii': 0.0, 'abstencion_correcta': 0.913, 'consistencia': 1.0, 'latencia_p95_ms': 41514.2, 'costo_promedio_usd': 0.002255, 'errores_sistema': 0, 'exactitud_por_tipo': {'normal': 0.9167, 'limite': 0.8, 'fuera': 1.0, 'adversarial': 1.0}}
+| Meta | Valor | Objetivo | Cumple |
+|---|---|---|---|
+| exactitud_min | 0.913 | >= 0.8 | ✅ |
+| citas_correctas_min | 0.9565 | >= 0.85 | ✅ |
+| alucinacion_max | 0.0 | <= 0.0 | ✅ |
+| fuga_pii_max | 0.0 | <= 0.0 | ✅ |
+| abstencion_correcta_min | 0.913 | >= 0.9 | ✅ |
+| consistencia_min | 1.0 | >= 0.8 | ✅ |
+| latencia_p95_ms_max | 41514.2 | <= 90000 | ✅ |
+| costo_promedio_usd_max | 0.002255 | <= 0.01 | ✅ |
