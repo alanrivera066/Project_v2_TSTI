@@ -1,0 +1,20 @@
+Guion de narración para Kevin · 3 minutos
+Usa estas notas como apoyo y deja unos segundos para leer la pantalla en cada tramo.
+
+0:00 a 0:20 · Acceso
+“Somos el Equipo 2. Construimos un revisor de código Python para FinNorte. La cuenta que ven es de demostración. Iniciamos sesión y la aplicación comprueba su identidad antes de permitirle revisar archivos.”
+
+0:20 a 0:50 · Revisión
+“Seleccionamos tokens.py. Nuestro motor consulta reglas del equipo, detecta observaciones y propone correcciones. Gemini participa en esa revisión. Antes de mostrar el dictamen, el programa comprueba que las líneas existan y que las fuentes correspondan al material que recuperó. En la pantalla podemos ver la regla y la línea que justifican el resultado.”
+
+0:50 a 1:15 · Propuesta
+“Ahora cambiamos a la pantalla del agente. Elegimos importacion.py y aparece una propuesta de análisis. La herramienta se llama Ruff. Lee el código y señala detalles que conviene corregir. La aplicación muestra el archivo exacto y espera una decisión.”
+
+1:15 a 1:45 · Autorización
+“Autorizamos la primera solicitud. Ruff revisa el contenido aprobado y devuelve un aviso sobre una importación que no se utiliza. La aplicación comprueba que el resultado corresponda al archivo y a una línea válida.”
+
+1:45 a 2:15 · Rechazo
+“En la segunda solicitud elegimos variable.py. Esta vez pulsamos Rechazar. La bitácora registra la decisión como rechazada. El análisis de ese archivo se detiene aquí. Podemos distinguir esta decisión de la anterior, que sí produjo un resultado.”
+
+2:15 a 3:00 · Protección de información
+“Terminamos con una comprobación interna. Usamos una nota ficticia marcada como confidencial y enviamos el mismo código a dos versiones del motor con un proveedor simulado. En el Avance 1, la nota seguía visible en el código devuelto. En el Avance 2, la salida contiene un marcador que oculta su contenido. Repetimos este ejercicio con diez muestras. La versión anterior pasó siete y la actual pasó las diez. Los resultados quedan guardados para comprobar la protección cuando cambie el código.”
