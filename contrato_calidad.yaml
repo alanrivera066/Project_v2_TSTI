@@ -24,4 +24,4 @@ latencia:
   referencia_historica_p95_ms: 59517.3
   referencia: "bitacora/av1_cuatro_etapas_20261105/av1_comparacion.md (configuración D)"
   justificacion: "Presupuesto de laboratorio de 60 s basado en la referencia histórica, más 30 s de margen operativo para variación de red y espera por cuota. Equivale a la mitad del tiempo de espera de la interfaz (180 s)."
-  alcance: "Cambio posterior a la medición. Las ocho metas originales siguen reportadas por separado. La siguiente corrida independiente evaluará la meta revisada."
+  alcance: "Cambio posterior a la medición. Las ocho metas originales siguen reportadas por separado. En corridas independientes el p95 fue 61.4 s, 115.2 s y 110.4 s. Solo una de tres cumplió la meta revisada."

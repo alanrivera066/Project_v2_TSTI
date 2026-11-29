@@ -173,3 +173,7 @@ Para completar las 5 funciones de `api/auth.py`, diseñar el endpoint `POST /v1/
 
 ## Correcciones de la revisión del Equipo 2
 Codex verificó las etiquetas de procedencia, recuperó la entrada de Alan y comprobó los controles de privacidad a través del motor con datos ficticios. Se separaron las evidencias internas de la revisión cruzada y se documentó la decisión posterior de revisar el presupuesto de tiempo. El resultado original de siete metas y la medición del p95 se conservan. El equipo debe validar el presupuesto revisado en una corrida nueva. Los nombres de los responsables identifican sus funciones acordadas.
+
+## Revisión del 29 de noviembre · publicación del Avance 2
+
+Codex verificó en las trazas la diferencia entre el dictamen y el código devuelto, contrastó la meta de latencia con tres ejecuciones de Actions y adaptó la comprobación automática para recalificar respuestas guardadas. Se conservan las mediciones originales y se distingue la comprobación sin conexión de la evaluación manual con Gemini.

@@ -44,6 +44,6 @@ except requests.RequestException as e:
     registro["dns"]=bool(re.search(r"(getaddrinfo|NameResolution|resolve)",str(e),re.I))
 archivo=out/("acceso_"+datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")+".json")
 archivo.write_text(json.dumps(registro,ensure_ascii=False,indent=2),encoding="utf8")
-(out/"ultimo_acceso.json").write_text(json.dumps({"registro":str(archivo),"estado":registro["estado"]}),encoding="utf8")
+(out/"ultimo_acceso.json").write_text(json.dumps({"registro":archivo.relative_to(RAIZ).as_posix(),"estado":registro["estado"]}),encoding="utf8")
 print(json.dumps(registro,ensure_ascii=True,indent=2))
 raise SystemExit(0 if registro["estado"]=="acceso_confirmado" else 2)

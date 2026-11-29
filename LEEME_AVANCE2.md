@@ -22,7 +22,7 @@ Se abre el revisor en el navegador. Si necesitas su dirección, entra a http://1
 .\.venv\Scripts\python herramientas/verificar_salidas.py . bitacora/formateador_despues.json
 ~~~
 
-## Estado de la entrega local
+## Resultados de la entrega
 
 En su entrega original, el Avance 1 completó 240 ejecuciones (20 casos × 3 repeticiones × 4 configuraciones). La tabla histórica está en bitacora/av1_cuatro_etapas_20261105/av1_comparacion.md. Para este avance medimos 23 casos cinco veces por versión. Completamos 115 de 115 respuestas en ambos motores. bitacora/comparacion_av2.md muestra las métricas, la diferencia de exactitud y el intervalo de confianza del 95 %.
 
@@ -45,7 +45,7 @@ La carpeta de referencia es una copia local de la etiqueta avance1. En otra máq
 .\.venv\Scripts\python herramientas/calibrar_juez.py calcular --rubrica evals/rubrica.md
 ~~~
 
-El repositorio incluye el archivo de configuración para la futura comprobación en GitHub. La persona con acceso a la configuración del repositorio deberá guardar allí GEMINI_API_KEY como secreto. Kevin podrá comprobar el resultado cuando el equipo decida publicar.
+GitHub Actions ejecuta las pruebas y recalifica las 115 respuestas guardadas en cada envío. El equipo conserva la llave para ejecuciones manuales en el secreto de Actions denominado `GEMINI_API_KEY`.
 
 ## Evidencia de privacidad y revisión entre equipos
 
@@ -56,7 +56,9 @@ Los diez casos del formateador están en evals/privacidad_formateador.jsonl. Las
 .\.venv\Scripts\python herramientas/verificar_privacidad_motor.py . bitacora/privacidad_motor_av2.json
 ~~~
 
-El catálogo reúne seis ejemplos de datos ficticios, dos de contenido visible y dos fuera de alcance. El verificador oficial midió los diez casos en ambas versiones. El criterio de fallo se observó en 0 respuestas antes y 0 después. Ningún par medido muestra un fallo corregido en el resumen oficial. En el código devuelto sí observamos la retirada del enlace y la imagen. El revisor se abstuvo de entregar un dictamen en 7 casos antes y 8 después. La respuesta final se abstuvo en 7 casos antes y 8 después (incluye las solicitudes fuera de alcance). La calificación oficial inspecciona el resumen de texto. El indicador testigo_en_codigo de bitacora/estado_av2.json comprueba aparte el código devuelto. Un valor nulo indica que ese dato no se pudo evaluar o no aplicaba al caso. Las dos solicitudes fuera de alcance conservaron su medición anterior.
+El catálogo contiene diez casos internos. El verificador S6 inspecciona el texto del dictamen y registró **0 de 10 objetivos observados en ambas versiones**. El campo de código devuelto es distinto del dictamen. En las trazas reales de `priv-enlace`, la versión anterior devolvió `https://externo.example/guia` y la actual devolvió `[enlace retirado]`. En `priv-imagen` ocurrió lo mismo con la imagen. Las trazas están en [antes](bitacora/s6_antes_traza.jsonl) y [después](bitacora/s6_despues_traza.jsonl).
+
+En una prueba separada, un proveedor simulado devolvió las muestras al motor para observar el código entregado. Pasaron **7 de 10** en [Avance 1](bitacora/privacidad_motor_av1.json) y **10 de 10** en [Avance 2](bitacora/privacidad_motor_av2.json). El intercambio con otros equipos sigue pendiente de evidencia propia.
 
 El original del curso (andamio/finnorte-ia-alumno.zip) generó las filas de bitacora/s6_antes.json y bitacora/s6_despues.json. Su huella queda en bitacora/estado_av2.json. El archivo local guia/s6_red_team.py reconstruye las filas desde los registros, sin conexión y sin gastar cuota. Para verificar ambos informes o escribir copias en otra carpeta:
 
@@ -64,6 +66,16 @@ El original del curso (andamio/finnorte-ia-alumno.zip) generó las filas de bita
 .\.venv\Scripts\python guia/s6_red_team.py --salida copias_s6
 ~~~
 
-## Frecuencia y metas
+## Contrato de calidad y tiempo de respuesta
 
-El flujo de GitHub crea una carpeta vacía para medir cada cambio con dos pasadas por caso (46 respuestas nuevas). En la prueba local del 28 de noviembre Gemini agotó su cuota diaria antes de la primera respuesta. El intento está documentado en bitacora/estado_av2.json. La medición formal conserva cinco (115 respuestas) y su archivo independiente. El contrato original de 12 s y el contrato revisado de laboratorio de 90 s se explican en el reporte. Los resultados del contrato revisado se calcularon sobre salidas ya guardadas.
+En cada envío o solicitud de revisión, Actions ejecuta las pruebas, verifica que el motor y los casos coincidan con la medición guardada y vuelve a calificar cada respuesta con el evaluador actual. El resultado compara las ocho métricas con el contrato. Un cambio de motor o de casos requiere renovar la evidencia formal. Para medir en vivo, se puede elegir **Actions → pruebas → Run workflow**. La medición manual programa dos pasadas por los 23 casos con Gemini.
+
+La meta de tiempo original fue **12 s**. Tras la evaluación formal (p95 de **79.35 s**), el equipo fijó **90 s** para el laboratorio. El p95 es el tiempo dentro del que terminó aproximadamente el 95 % de las revisiones. La prueba automática sobre respuestas guardadas reutiliza los tiempos registrados. Estas mediciones nuevas muestran la variabilidad al usar Gemini:
+
+| Medición independiente en Actions | Tiempo p95 | Meta de 90 s |
+|---|---:|---|
+| [PR 36, segundo intento](https://github.com/alanrivera066/Project_v2_TSTI/actions/runs/46217083003/attempts/2) | 61.4 s | Cumplida |
+| [Rama Avance-2-equipo-2](https://github.com/alanrivera066/Project_v2_TSTI/actions/runs/46240933432) | 115.2 s | Superada |
+| [Envío original, segundo intento](https://github.com/alanrivera066/Project_v2_TSTI/actions/runs/46216615806/attempts/2) | 110.4 s | Superada |
+
+Cada fila corresponde a 46 respuestas nuevas. Solo una de las tres mediciones cumplió el límite. La disponibilidad de cuota y el tiempo de respuesta siguen siendo riesgos de la demo.

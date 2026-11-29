@@ -45,7 +45,7 @@ def main():
     guardar("verificando_acceso")
     correr("01_acceso",["guia/configurar_y_probar_gemini.py"])
     ultimo=json.loads((RAIZ/"bitacora/gemini_acceso/ultimo_acceso.json").read_text(encoding="utf8"))
-    acceso=json.loads(Path(ultimo["registro"]).read_text(encoding="utf8"))
+    acceso=json.loads((RAIZ / ultimo["registro"]).read_text(encoding="utf8"))
     permitidos=acceso.get("modelos_generacion",[])
     preferencias=["gemini-3.1-flash-lite","gemini-2.5-flash-lite","gemini-2.5-flash","gemini-3.5-flash-lite"]
     modelo=next((x for x in preferencias if x in permitidos),None)

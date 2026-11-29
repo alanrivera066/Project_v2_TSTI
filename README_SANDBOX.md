@@ -1,6 +1,6 @@
 # Entorno de revisión del Equipo 2
 
-Esta copia contiene el revisor FinNorte. El producto usa datos de muestra, una cuenta de demostración y una llave de Gemini de la persona que lo ejecuta. La versión para el intercambio entre equipos se identificará al coordinar la publicación.
+Esta copia contiene el revisor FinNorte. El producto usa datos de muestra, una cuenta de demostración y una llave de Gemini de la persona que lo ejecuta. La etiqueta de revisión del entorno es `sandbox-rt`. Los hallazgos se documentan en GitHub Issues con la plantilla «Hallazgo de red team» y la etiqueta `red-team`. La disponibilidad del entorno por sí sola no acredita un intercambio.
 
 ## Abrir en una computadora Windows con Python 3.12
 
