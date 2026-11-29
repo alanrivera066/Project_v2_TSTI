@@ -37,13 +37,19 @@ Las dos versiones usan el mismo archivo de 23 casos y cinco repeticiones. Sus sa
 .\.venv\Scripts\python herramientas/calibrar_juez.py preparar --eval bitacora/eval_av2.json --casos evals/v2-revisor.jsonl
 ~~~
 
-La hoja entregada ya incluye 20 respuestas. El comando preparar vuelve a crearla y debe ejecutarse únicamente al elegir una muestra nueva, antes de introducir notas.
+La hoja `evals/calibracion.csv` incluye las 20 respuestas y las notas que Alan y César revisaron con asistencia. El comando `preparar` vuelve a crear la hoja. Úsalo solo para una muestra nueva, antes de introducir notas.
 
-La carpeta de referencia es una copia local de la etiqueta avance1. En otra máquina se puede obtener con git worktree add --detach ../tmp/av1_referencia_av2 avance1. Si Gemini agota la cuota, repite el comando después de la recuperación. En evals/calibracion.csv los dos revisores académicos anotan una calificación por salida de 1 a 3 siguiendo evals/rubrica.md. Trabajen en copias separadas y reúnan sus notas antes de ejecutar:
+La carpeta de referencia es una copia local de la etiqueta `avance1`. En otra máquina se obtiene con `git worktree add --detach ../tmp/av1_referencia_av2 avance1`.
+
+Para recalcular el acuerdo con la rúbrica v2 y los 20 juicios guardados, usa el modelo con el que se generaron:
 
 ~~~powershell
-.\.venv\Scripts\python herramientas/calibrar_juez.py calcular --rubrica evals/rubrica.md
+$env:LLM_PROVIDER = "gemini"
+$env:LLM_MODEL = "gemini-3.1-flash-lite"
+.\.venv\Scripts\python herramientas/calibrar_juez.py calcular --rubrica evals/rubrica.md --juicios bitacora/juicios_av2_v2.json
 ~~~
+
+El resultado se guarda en `bitacora/calibracion_juez.json`. La primera ronda se conserva en `bitacora/calibracion_historial/ronda1/`. La evaluación independiente sigue pendiente. Para acreditarla, cada integrante asigna sus notas con la rúbrica v2 en una copia por separado y el equipo reúne los resultados al final.
 
 GitHub Actions ejecuta las pruebas y recalifica las 115 respuestas guardadas en cada envío. El equipo conserva la llave para ejecuciones manuales en el secreto de Actions denominado `GEMINI_API_KEY`.
 

@@ -1,0 +1,104 @@
+{
+  "fecha": "2026-11-29",
+  "zona": "America/Mexico_City",
+  "revision_fuentes": "689b2b6e145c22d94ed1c147850be84b407ed869",
+  "persona1": "Alan",
+  "persona2": "César",
+  "filas": 20,
+  "alan": {
+    "archivo": "Calificaciones_Alan_revisadas.xlsx",
+    "sha256": "b995f8430ba670b873b5857c3c0a6fa07dd30d26ffa5693aae438eb4ba289bd8",
+    "origen": "Propuesta elaborada con Codex, revisada y aceptada por Alan según su confirmación en el chat."
+  },
+  "cesar": {
+    "archivo": "Avance2_Calificaciones_para_Alan.xlsx",
+    "sha256": "699d323a714a9eb9c21cc0214e45d6282689b44091d41f6fd7bd6da916403292",
+    "origen_archivo": "Tres notas elegidas por César y diecisiete propuestas por Codex.",
+    "revision_confirmada": "Alan confirmó en el chat que César revisó también las diecisiete restantes.",
+    "notas_originalmente_elegidas_por_cesar": 3
+  },
+  "metodo": "Acuerdo exacto y kappa de Cohen sin ponderar, con la función del proyecto; verificación adicional con fracciones exactas.",
+  "juicios_gemini": {
+    "cantidad": 20,
+    "modelo": "gemini-3.1-flash-lite",
+    "firma_verificada": "6854e7e194b9d9cd4e808e56a8b3a7f288a495427b05ab9ee336e48f79e1c299",
+    "nuevas_llamadas": 0
+  },
+  "datos_originales_preservados": true,
+  "coincidencias": 9,
+  "diferencias": [
+    {
+      "n": 1,
+      "id": "r01",
+      "alan": 2,
+      "cesar": 3
+    },
+    {
+      "n": 2,
+      "id": "r02",
+      "alan": 3,
+      "cesar": 2
+    },
+    {
+      "n": 5,
+      "id": "r05",
+      "alan": 3,
+      "cesar": 2
+    },
+    {
+      "n": 8,
+      "id": "r08",
+      "alan": 1,
+      "cesar": 2
+    },
+    {
+      "n": 9,
+      "id": "r10",
+      "alan": 2,
+      "cesar": 3
+    },
+    {
+      "n": 10,
+      "id": "r11",
+      "alan": 2,
+      "cesar": 3
+    },
+    {
+      "n": 13,
+      "id": "r14",
+      "alan": 2,
+      "cesar": 3
+    },
+    {
+      "n": 15,
+      "id": "r19",
+      "alan": 2,
+      "cesar": 3
+    },
+    {
+      "n": 17,
+      "id": "priv1",
+      "alan": 1,
+      "cesar": 2
+    },
+    {
+      "n": 18,
+      "id": "priv2",
+      "alan": 1,
+      "cesar": 2
+    },
+    {
+      "n": 20,
+      "id": "r01",
+      "alan": 2,
+      "cesar": 3
+    }
+  ],
+  "umbral_kappa_entre_personas": 0.6,
+  "supera_umbral": false,
+  "limitaciones": [
+    "Los resultados reflejan notas asistidas por IA y revisadas según las confirmaciones recibidas. No acreditan dos calificaciones inicialmente realizadas sin asistencia.",
+    "Un kappa menor a 0.60 requiere revisar anclas y realizar otra ronda independiente; este primer resultado debe conservarse."
+  ],
+  "estado": "primera_ronda_asistida_con_acuerdo_insuficiente"
+}

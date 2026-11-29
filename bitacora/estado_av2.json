@@ -14,7 +14,7 @@
   "contrato_original_metas_cumplidas": 7,
   "contrato_revisado_sobre_salidas_guardadas": 8,
   "ci_repeticiones": 2,
-  "ci_publicada": false,
+  "ci_publicada": true,
   "revision_cruzada_acreditada": false,
   "narracion_kevin_recibida": false,
   "ultimo_intento_ci_local": {
@@ -192,5 +192,26 @@
     "repeticiones": 5,
     "pares": 115,
     "archivo": "bitacora/comparacion_av2.md"
+  },
+  "ci_verificada": {
+    "commit": "689b2b6e145c22d94ed1c147850be84b407ed869",
+    "resultado": "success",
+    "url": "https://github.com/alanrivera066/Project_v2_TSTI/actions/runs/46250388235"
+  },
+  "calibracion_v2": {
+    "estado": "revision_asistida_con_juicios_completos",
+    "respuestas": 20,
+    "notas_revisadas": {
+      "alan": 20,
+      "cesar": 20
+    },
+    "evaluacion_independiente_acreditada": false,
+    "calificaciones_independientes_recibidas": 0,
+    "acuerdo": 0.9,
+    "kappa": 0.832,
+    "juicios_nuevos": 20,
+    "archivo_juicios": "bitacora/juicios_av2_v2.json",
+    "archivo_resultados": "bitacora/calibracion_juez.json",
+    "archivo_procedencia": "bitacora/calibracion_ronda2_personas.json"
   }
 }
