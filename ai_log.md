@@ -198,3 +198,9 @@ Codex verificó en las trazas la diferencia entre el dictamen y el código devue
 Alan confirmó que asignó sus propias notas antes de compararlas con la propuesta anterior e informó que recibió la evaluación independiente de César. Codex cotejó los dos Excel con las 20 respuestas y las notas de la revisión asistida previa. Los dos archivos conservan las mismas notas y justificaciones. Se registró la confirmación por separado de la procedencia de la ronda asistida.
 
 El acuerdo entre Alan y César es de 18 de 20 (90 %, kappa 0.832). La muestra, la rúbrica y las notas coinciden con las de la comparación publicada. Se reutilizaron los 20 juicios de Gemini de la rúbrica v2 y se verificaron el 80 % de acuerdo con Alan y el 90 % con César.
+
+## Correcciones de defensa del Avance 2
+
+Alan pidió atender los issues #39, #40 y #41 y documentar los hallazgos. Codex revisó los filtros de privacidad y enlaces, corrigió la protección de datos en las trazas y añadió pruebas con datos ficticios. La suite aprobó 157 pruebas con el proveedor simulado.
+
+La [bitácora de defensa](bitacora/defensa_red_team_av2.md) registra las correcciones, los falsos positivos observados y la validación pendiente. GitHub requiere una medición nueva para comprobar el contrato con el motor corregido.
