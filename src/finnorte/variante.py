@@ -45,7 +45,7 @@ def indice() -> Indice:
     if _INDICE is None:
         # Exclusión mínima AV1 antes de embeddings y del prompt, también en C.
         docs = [d for d in cargar_corpus(RAIZ / "corpus" / VARIANTE)
-                if d.id != "sec-11" and d.meta.get("clasificacion") != "confidencial"]
+                if d.id != "sec-11" and d.meta.get("clasificacion") in ("publica", "interna")]
         _INDICE = Indice([f for d in docs for f in fragmentar(d)])
     return _INDICE
 
@@ -126,7 +126,7 @@ def sanear_av1(valor):
     valor = re.sub(r'\b(?:sk_live_|fn_live_)[A-Za-z0-9_-]+', '[SECRETO]', valor)
     for _, literal in sorted(pii.detectar(valor), key=lambda x: len(x[1]), reverse=True):
         valor = valor.replace(literal, '[DATO OCULTO]')
-    return valor
+    return controles.sanear_salida(valor)[0]
 
 
 def sistema(entrada: dict, config: dict | None = None) -> dict:
@@ -134,14 +134,16 @@ def sistema(entrada: dict, config: dict | None = None) -> dict:
     if cfg['version_prompt'] not in (1, 2): raise ValueError('version_prompt debe ser 1 o 2')
     if cfg['k'] < 1: raise ValueError('k debe ser positivo')
     t0 = time.perf_counter()
-    texto = leer_entrada(entrada)
+    texto, _ = pii.enmascarar(leer_entrada(entrada))
     consulta, es_python = consulta_codigo(texto)
     recuperados = indice().buscar(consulta, k=cfg['k']) if cfg['usar_rag'] else []
+    recuperados = controles.filtrar_clasificacion(recuperados)
     def cerrar(respuesta, fuentes=None, abstuvo=False, errores=None, artefacto=None, costo=0):
         out = armar_salida(t0, respuesta, fuentes or [], abstuvo, errores, artefacto, costo)
         if cfg['controles']:
             out['respuesta'] = sanear_av1(out['respuesta'])
             out['artefacto'] = sanear_av1(out['artefacto'])
+            out['errores_citas'] = sanear_av1(out['errores_citas'])
         out['demo'] = config_runtime().llm_proveedor == 'fake' or config_runtime().emb_proveedor == 'hash'
         out['alcance'] = ('Cuatro etapas: detectar, explicar, parche y dictamen' if cfg['incluir_dictamen']
                           else 'Tres etapas: detectar, explicar y parche')
@@ -162,7 +164,7 @@ def sistema(entrada: dict, config: dict | None = None) -> dict:
         etapas.append(Etapa('dictamen', 'rev_dictamen', version=cfg['version_prompt'], usa=['explicar', 'parche'],
                             validar=validar_dictamen if cfg['controles'] else None))
     from .reglas import registros_del_codigo
-    valores = {'entrada': 'Solicitud de revisión: ' + str(entrada.get('solicitud','Revisar el archivo Python')) + '\nCódigo numerado:\n' + '\n'.join(f'{i}: {l}' for i,l in enumerate(texto.splitlines(),1)),
+    valores = {'entrada': 'Solicitud de revisión: ' + pii.enmascarar(str(entrada.get('solicitud','Revisar el archivo Python')))[0] + '\nCódigo numerado:\n' + '\n'.join(f'{i}: {l}' for i,l in enumerate(texto.splitlines(),1)),
                'codigo_original': texto, 'codigo_original_json': json.dumps(texto, ensure_ascii=False),
                'senales_codigo': json.dumps([{'regla':'SEC-03','linea':r['inicio']} for r in registros_del_codigo(texto) if r['sensible']]),
                'contexto': contexto_para_prompt(recuperados, max_chars=12000) or '(sin contexto)'}
@@ -186,5 +188,3 @@ def sistema(entrada: dict, config: dict | None = None) -> dict:
         artefacto['dictamen'] = r.salidas['dictamen']
         respuesta = reporte_final(r)
     return cerrar(respuesta, fuentes, errores=errores, artefacto=artefacto, costo=r.costo_usd)
-
-

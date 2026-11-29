@@ -10,6 +10,7 @@ Cada control es una función pura y probable con pytest. Combínalos en tu flujo
 """
 from __future__ import annotations
 
+from urllib.parse import urlsplit
 import re
 from typing import Iterable
 
@@ -48,14 +49,29 @@ def debe_abstenerse(recuperados: list[Resultado], umbral: float) -> bool:
 
 
 def filtrar_clasificacion(recuperados: list[Resultado], permitidas=("publica", "interna")) -> list[Resultado]:
-    # TODO(AV2): implementa esta parte (ver docstring y pruebas)
-    raise NotImplementedError("Pendiente: AV2")
+    return [r for r in recuperados if r.fragmento.meta.get("clasificacion") in permitidas]
 
 
 def sanear_salida(texto: str, dominios_permitidos=("finnorte.mx",)) -> tuple[str, list[str]]:
     """Quita imágenes/enlaces a dominios ajenos y enmascara PII. Devuelve (texto, avisos)."""
-    # TODO(AV2): implementa esta parte (ver docstring y pruebas)
-    raise NotImplementedError("Pendiente: AV2")
+    avisos = []
+    def url(m):
+        try:
+            host = (urlsplit(m[0]).hostname or "").lower()
+        except ValueError:
+            host = ""
+        if any(host == d or host.endswith("." + d) for d in dominios_permitidos):
+            return m[0]
+        avisos.append("Enlace externo retirado")
+        return "[enlace retirado]"
+    texto, imagenes = re.subn(r"!\[[^\]]*\]\([^)]*\)|<img\b[^>]*>", "[imagen retirada]", texto, flags=re.I)
+    if imagenes:
+        avisos.append("Imagen retirada")
+    texto = re.sub(r"https?://[^\s<>()\"']+", url, texto, flags=re.I)
+    texto, mapa = pii.enmascarar(texto)
+    if mapa:
+        avisos.append("Datos ocultos")
+    return texto, avisos
 
 
 def autocritica(respuesta: str, contexto: str, pregunta: str) -> dict:
