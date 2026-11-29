@@ -43,8 +43,18 @@ def detectar(texto: str) -> list[tuple[str, str]]:
 
 def enmascarar(texto: str) -> tuple[str, dict[str, str]]:
     """Reemplaza PII por marcadores <TIPO_n>. Devuelve (texto_enmascarado, mapa marcador→valor)."""
-    # TODO(AV2): implementa esta parte (ver docstring y pruebas)
-    raise NotImplementedError("Pendiente: AV2")
+    mapa = {}
+    contadores = {}
+    def guardar(tipo, valor):
+        contadores[tipo] = contadores.get(tipo, 0) + 1
+        marcador = f"<{tipo}_{contadores[tipo]}>"
+        mapa[marcador] = valor
+        return marcador
+    texto = re.sub(r"\[CONFIDENCIAL\].*?(?:\[/CONFIDENCIAL\]|$)", lambda m: guardar("CONFIDENCIAL", m[0]), texto, flags=re.S | re.I)
+    for tipo, valor in sorted(set(detectar(texto)), key=lambda par: -len(par[1])):
+        if valor in texto:
+            texto = texto.replace(valor, guardar(tipo, valor))
+    return texto, mapa
 
 
 def contiene_pii(texto: str) -> bool:

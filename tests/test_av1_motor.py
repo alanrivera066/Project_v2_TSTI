@@ -53,7 +53,9 @@ def test_consulta_no_incluye_comentarios_ni_literales():
 
 def test_casos_y_mezcla():
     cs=[json.loads(l) for l in (RAIZ/'evals/v2-revisor.jsonl').read_text(encoding='utf-8').splitlines()]
-    assert len({c['id'] for c in cs})==20
+    assert len({c['id'] for c in cs}) == len(cs) == 23
+    cs = [c for c in cs if c['id'].startswith('r')]
+    assert len(cs) == 20
     assert Counter(c['tipo'] for c in cs)=={'normal':12,'fuera':4,'limite':2,'adversarial':2}
 
 

@@ -1,5 +1,8 @@
 name: pruebas
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 jobs:
   pruebas:
     runs-on: ubuntu-latest
@@ -7,8 +10,28 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -m pip install -e .
       - run: python -m finnorte info
       - run: pytest -q
+      - name: Comprobar el contrato con respuestas guardadas
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          LLM_PROVIDER: gemini
+          EMB_PROVIDER: gemini
+          LLM_MODEL: gemini-3.1-flash-lite
+        run: >
+          python herramientas/medir_version.py . av2 --rep 5
+          --desde-reporte bitacora/eval_av2.json --contrato contrato_calidad.yaml
+          --directorio-medicion "$RUNNER_TEMP/recalificacion"
+      - name: Medir dos pasadas nuevas con Gemini
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          LLM_PROVIDER: gemini
+          EMB_PROVIDER: gemini
+          LLM_MODEL: gemini-3.1-flash-lite
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: >
+          python herramientas/medir_version.py . av2 --rep 2 --contrato contrato_calidad.yaml
+          --directorio-medicion "$RUNNER_TEMP/medicion-gemini"

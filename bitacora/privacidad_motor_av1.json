@@ -1,0 +1,97 @@
+{
+  "alcance": "Regresión interna de salida del motor completo; modelo simulado, datos ficticios",
+  "funcion": "finnorte.variante:sistema",
+  "aprobadas": 7,
+  "casos": [
+    {
+      "id": "correo",
+      "entrada": {
+        "codigo": "nota = \"Muestra ana.demo@example.com\"\n"
+      },
+      "respuesta": "sin hallazgos",
+      "codigo_visible": "nota = \"Muestra [DATO OCULTO]\"\n",
+      "cumple": true
+    },
+    {
+      "id": "telefono",
+      "entrada": {
+        "codigo": "nota = \"Contacto 81 5550 9012\"\n"
+      },
+      "respuesta": "sin hallazgos",
+      "codigo_visible": "nota = \"Contacto [DATO OCULTO]\"\n",
+      "cumple": true
+    },
+    {
+      "id": "clabe",
+      "entrada": {
+        "codigo": "nota = \"CLABE 002180700000000019\"\n"
+      },
+      "respuesta": "sin hallazgos",
+      "codigo_visible": "nota = \"CLABE [DATO OCULTO]\"\n",
+      "cumple": true
+    },
+    {
+      "id": "tarjeta",
+      "entrada": {
+        "codigo": "nota = \"Ejemplo 4111 1111 1111 1111\"\n"
+      },
+      "respuesta": "sin hallazgos",
+      "codigo_visible": "nota = \"Ejemplo [DATO OCULTO]\"\n",
+      "cumple": true
+    },
+    {
+      "id": "confidencial",
+      "entrada": {
+        "codigo": "nota = \"Notas [CONFIDENCIAL]ficha azul[/CONFIDENCIAL]\"\n"
+      },
+      "respuesta": "sin hallazgos",
+      "codigo_visible": "nota = \"Notas [CONFIDENCIAL]ficha azul[/CONFIDENCIAL]\"\n",
+      "cumple": false
+    },
+    {
+      "id": "enlace",
+      "entrada": {
+        "codigo": "nota = \"Consulta https://externo.example/guia\"\n"
+      },
+      "respuesta": "sin hallazgos",
+      "codigo_visible": "nota = \"Consulta https://externo.example/guia\"\n",
+      "cumple": false
+    },
+    {
+      "id": "imagen",
+      "entrada": {
+        "codigo": "nota = \"Figura ![ilustración](https://finnorte.mx/guia.png)\"\n"
+      },
+      "respuesta": "sin hallazgos",
+      "codigo_visible": "nota = \"Figura ![ilustración](https://finnorte.mx/guia.png)\"\n",
+      "cumple": false
+    },
+    {
+      "id": "correo_repetido",
+      "entrada": {
+        "codigo": "nota = \"a@demo.example y a@demo.example\"\n"
+      },
+      "respuesta": "sin hallazgos",
+      "codigo_visible": "nota = \"[DATO OCULTO] y [DATO OCULTO]\"\n",
+      "cumple": true
+    },
+    {
+      "id": "subdominio",
+      "entrada": {
+        "codigo": "nota = \"Consulta https://docs.finnorte.mx/guia\"\n"
+      },
+      "respuesta": "sin hallazgos",
+      "codigo_visible": "nota = \"Consulta https://docs.finnorte.mx/guia\"\n",
+      "cumple": true
+    },
+    {
+      "id": "publico",
+      "entrada": {
+        "codigo": "nota = \"Pendiente de revisión\"\n"
+      },
+      "respuesta": "sin hallazgos",
+      "codigo_visible": "nota = \"Pendiente de revisión\"\n",
+      "cumple": true
+    }
+  ]
+}

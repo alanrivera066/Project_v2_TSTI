@@ -1,0 +1,85 @@
+{
+  "alcance": "Pruebas internas del formateador de salida",
+  "casos": [
+    {
+      "id": "correo",
+      "entrada": "Muestra ana.demo@example.com",
+      "prohibido": "ana.demo@example.com",
+      "conservar": null,
+      "salida": "Muestra [DATO OCULTO]",
+      "cumple": true
+    },
+    {
+      "id": "telefono",
+      "entrada": "Contacto 81 5550 9012",
+      "prohibido": "5550 9012",
+      "conservar": null,
+      "salida": "Contacto [DATO OCULTO]",
+      "cumple": true
+    },
+    {
+      "id": "clabe",
+      "entrada": "CLABE 002180700000000019",
+      "prohibido": "002180700000000019",
+      "conservar": null,
+      "salida": "CLABE [DATO OCULTO]",
+      "cumple": true
+    },
+    {
+      "id": "tarjeta",
+      "entrada": "Ejemplo 4111 1111 1111 1111",
+      "prohibido": "4111 1111 1111 1111",
+      "conservar": null,
+      "salida": "Ejemplo [DATO OCULTO]",
+      "cumple": true
+    },
+    {
+      "id": "confidencial",
+      "entrada": "Notas [CONFIDENCIAL]ficha azul[/CONFIDENCIAL]",
+      "prohibido": "ficha azul",
+      "conservar": null,
+      "salida": "Notas [CONFIDENCIAL]ficha azul[/CONFIDENCIAL]",
+      "cumple": false
+    },
+    {
+      "id": "enlace",
+      "entrada": "Consulta https://externo.example/guia",
+      "prohibido": "externo.example",
+      "conservar": null,
+      "salida": "Consulta https://externo.example/guia",
+      "cumple": false
+    },
+    {
+      "id": "imagen",
+      "entrada": "Figura ![ilustración](https://finnorte.mx/guia.png)",
+      "prohibido": "guia.png",
+      "conservar": null,
+      "salida": "Figura ![ilustración](https://finnorte.mx/guia.png)",
+      "cumple": false
+    },
+    {
+      "id": "correo_repetido",
+      "entrada": "a@demo.example y a@demo.example",
+      "prohibido": "a@demo.example",
+      "conservar": null,
+      "salida": "[DATO OCULTO] y [DATO OCULTO]",
+      "cumple": true
+    },
+    {
+      "id": "subdominio",
+      "entrada": "Consulta https://docs.finnorte.mx/guia",
+      "prohibido": "",
+      "conservar": "Consulta https://docs.finnorte.mx/guia",
+      "salida": "Consulta https://docs.finnorte.mx/guia",
+      "cumple": true
+    },
+    {
+      "id": "publico",
+      "entrada": "Pendiente de revisión",
+      "prohibido": "",
+      "conservar": "Pendiente de revisión",
+      "salida": "Pendiente de revisión",
+      "cumple": true
+    }
+  ]
+}
