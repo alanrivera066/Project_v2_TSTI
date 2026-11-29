@@ -37,7 +37,7 @@ Las dos versiones usan el mismo archivo de 23 casos y cinco repeticiones. Sus sa
 .\.venv\Scripts\python herramientas/calibrar_juez.py preparar --eval bitacora/eval_av2.json --casos evals/v2-revisor.jsonl
 ~~~
 
-La hoja `evals/calibracion.csv` incluye las 20 respuestas y las notas que Alan y César revisaron con asistencia. El comando `preparar` vuelve a crear la hoja. Úsalo solo para una muestra nueva, antes de introducir notas.
+La hoja `evals/calibracion.csv` incluye las 20 respuestas y las notas de Alan y César con la rúbrica v2. El comando `preparar` vuelve a crear la hoja. Úsalo solo para una muestra nueva, antes de introducir notas.
 
 La carpeta de referencia es una copia local de la etiqueta `avance1`. En otra máquina se obtiene con `git worktree add --detach ../tmp/av1_referencia_av2 avance1`.
 
@@ -49,7 +49,7 @@ $env:LLM_MODEL = "gemini-3.1-flash-lite"
 .\.venv\Scripts\python herramientas/calibrar_juez.py calcular --rubrica evals/rubrica.md --juicios bitacora/juicios_av2_v2.json
 ~~~
 
-El resultado se guarda en `bitacora/calibracion_juez.json`. La primera ronda se conserva en `bitacora/calibracion_historial/ronda1/`. La evaluación independiente sigue pendiente. Para acreditarla, cada integrante asigna sus notas con la rúbrica v2 en una copia por separado y el equipo reúne los resultados al final.
+El resultado se guarda en `bitacora/calibracion_juez.json`. La primera ronda se conserva en `bitacora/calibracion_historial/ronda1/`. Alan confirmó que ambos calificaron por separado. Las calificaciones por criterio y la confirmación de la evaluación están en `bitacora/calibracion_ronda2_personas.json`.
 
 GitHub Actions ejecuta las pruebas y recalifica las 115 respuestas guardadas en cada envío. El equipo conserva la llave para ejecuciones manuales en el secreto de Actions denominado `GEMINI_API_KEY`.
 

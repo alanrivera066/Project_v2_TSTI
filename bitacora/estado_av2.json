@@ -6,7 +6,7 @@
   "av1_completas": 115,
   "av1_programadas": 115,
   "calificaciones_juez": 20,
-  "calificaciones_humanas_recibidas": 0,
+  "calificaciones_humanas_recibidas": 40,
   "equipo": 2,
   "meta_original_p95_ms": 12000,
   "meta_revisada_laboratorio_p95_ms": 90000,
@@ -199,19 +199,19 @@
     "url": "https://github.com/alanrivera066/Project_v2_TSTI/actions/runs/46250388235"
   },
   "calibracion_v2": {
-    "estado": "revision_asistida_con_juicios_completos",
+    "estado": "evaluacion_independiente_confirmada_por_alan",
     "respuestas": 20,
     "notas_revisadas": {
       "alan": 20,
       "cesar": 20
     },
-    "evaluacion_independiente_acreditada": false,
-    "calificaciones_independientes_recibidas": 0,
+    "calificaciones_independientes_recibidas": 40,
     "acuerdo": 0.9,
     "kappa": 0.832,
     "juicios_nuevos": 20,
     "archivo_juicios": "bitacora/juicios_av2_v2.json",
     "archivo_resultados": "bitacora/calibracion_juez.json",
-    "archivo_procedencia": "bitacora/calibracion_ronda2_personas.json"
+    "archivo_procedencia": "bitacora/calibracion_ronda2_personas.json",
+    "evaluacion_independiente_confirmada_por_alan": true
   }
 }
