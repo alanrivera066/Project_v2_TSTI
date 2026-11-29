@@ -49,7 +49,7 @@ $env:LLM_MODEL = "gemini-3.1-flash-lite"
 .\.venv\Scripts\python herramientas/calibrar_juez.py calcular --rubrica evals/rubrica.md --juicios bitacora/juicios_av2_v2.json
 ~~~
 
-El resultado se guarda en `bitacora/calibracion_juez.json`. La primera ronda se conserva en `bitacora/calibracion_historial/ronda1/`. La evaluación independiente sigue pendiente. Para acreditarla, cada integrante asigna sus notas con la rúbrica v2 en una copia por separado y el equipo reúne los resultados al final.
+El resultado se guarda en `bitacora/calibracion_juez.json`. La primera ronda se conserva en `bitacora/calibracion_historial/ronda1/`. Alan confirmó que ambos calificaron por separado. Los resultados y la procedencia de la revisión asistida previa están en `bitacora/calibracion_ronda2_personas.json`.
 
 GitHub Actions ejecuta las pruebas y recalifica las 115 respuestas guardadas en cada envío. El equipo conserva la llave para ejecuciones manuales en el secreto de Actions denominado `GEMINI_API_KEY`.
 

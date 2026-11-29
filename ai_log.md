@@ -192,3 +192,9 @@ Codex verificó en las trazas la diferencia entre el dictamen y el código devue
 **¿Cómo se validó?** Codex comprobó las veinte parejas de número e identificador, las respuestas de la muestra y que cada nota final fuera el menor valor de sus tres dimensiones. Calculó 18 coincidencias de 20 (90 %) y kappa de Cohen sin ponderar de 0.832 con la función del proyecto, y verificó el cálculo de forma independiente. Las diferencias de los casos 11 y 19 se conservaron. No se modificaron las respuestas del revisor.
 
 **Estado del juez:** Se ejecutó el programa del proyecto con la rúbrica v2 y Gemini 3.1 Flash-Lite. Se obtuvieron veinte juicios nuevos, guardados en `bitacora/juicios_av2_v2.json`, y la comparación en `bitacora/calibracion_juez.json`. Se verificaron la firma de la muestra, los veinte puntajes y justificaciones y las trazas de las llamadas reales. Gemini coincidió con Alan en 80% de las notas (kappa 0.664) y con César en 90% (kappa 0.839). Los juicios anteriores y la primera ronda se conservan por separado. La primera conexión estuvo bloqueada por la red y se reintentó con acceso autorizado. El acuerdo numérico no acredita una segunda ronda humana independiente: se conserva la procedencia de las notas asistidas y revisadas.
+
+## Confirmación de la evaluación individual del Avance 2
+
+Alan confirmó que asignó sus propias notas antes de compararlas con la propuesta anterior e informó que recibió la evaluación independiente de César. Codex cotejó los dos Excel con las 20 respuestas y las notas de la revisión asistida previa. Los dos archivos conservan las mismas notas y justificaciones. Se registró la confirmación por separado de la procedencia de la ronda asistida.
+
+El acuerdo entre Alan y César es de 18 de 20 (90 %, kappa 0.832). La muestra, la rúbrica y las notas coinciden con las de la comparación publicada. Se reutilizaron los 20 juicios de Gemini de la rúbrica v2 y se verificaron el 80 % de acuerdo con Alan y el 90 % con César.

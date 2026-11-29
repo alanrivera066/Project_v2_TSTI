@@ -27,19 +27,20 @@
     }
   ],
   "procedencia": {
-    "alan": "Propuesta preparada con Codex, revisada y aceptada por Alan en el chat.",
-    "cesar": "El archivo identifica notas preparadas con Codex. Alan confirmó que César las revisó y estuvo de acuerdo.",
-    "evaluaciones_independientes_acreditadas": false,
-    "limitacion": "La aceptación de las notas no acredita por sí sola su elaboración independiente. El acuerdo numérico no elimina esta limitación."
+    "estado": "evaluacion_independiente_confirmada_por_alan",
+    "alan": "Alan confirmó que asignó sus propias notas por separado antes de compararlas con la propuesta previa.",
+    "cesar": "Alan informó que recibió la evaluación independiente de César.",
+    "verificacion": "Los dos Excel contienen las mismas notas y justificaciones que la revisión asistida previa. Los archivos permiten verificar las calificaciones, y la confirmación de Alan documenta cómo se obtuvieron.",
+    "detalle": "El detalle conserva las justificaciones de la revisión asistida previa."
   },
   "fuentes": {
     "alan": {
       "archivo": "Calificaciones_Alan_rubrica_v2_revisadas.xlsx",
-      "sha256": "16154d1cd886a2fdd411d8e2ce106b54ae9936f7f4f676ec60e8615487ec646f"
+      "sha256": "a953e530fb7e3a233a38bd61141261e3b2e06ffa07712e3e60c18a95bd5057f8"
     },
     "cesar": {
-      "archivo": "Avance2_Ronda2_Revision_asistida.xlsx",
-      "sha256": "9b10530f31e01e3692fb41d55aa3177d9889c632b4995a95f5f42c229899a560"
+      "archivo": "Avance2_Ronda2.xlsx",
+      "sha256": "626052d029c461c1d08bce720abe4ad1ca5470a7ef3c13a2d18cb7b851859514"
     }
   },
   "rubrica_sha256": "7bbd07d459dcbf546dea2687977d3b659a2e23412d181c6f64f056c4fb9bf75e",
@@ -444,6 +445,24 @@
       "LLM_INTERVALO_SEG": "2",
       "LLM_RETRIES": "2",
       "LLM_TIMEOUT": "60"
+    }
+  },
+  "revision_asistida_previa": {
+    "procedencia": {
+      "alan": "Propuesta preparada con Codex, revisada y aceptada por Alan en el chat.",
+      "cesar": "El archivo identifica notas preparadas con Codex. Alan confirmó que César las revisó y estuvo de acuerdo.",
+      "evaluaciones_independientes_acreditadas": false,
+      "limitacion": "La aceptación de las notas no acredita por sí sola su elaboración independiente. El acuerdo numérico no elimina esta limitación."
+    },
+    "fuentes": {
+      "alan": {
+        "archivo": "Calificaciones_Alan_rubrica_v2_revisadas.xlsx",
+        "sha256": "16154d1cd886a2fdd411d8e2ce106b54ae9936f7f4f676ec60e8615487ec646f"
+      },
+      "cesar": {
+        "archivo": "Avance2_Ronda2_Revision_asistida.xlsx",
+        "sha256": "9b10530f31e01e3692fb41d55aa3177d9889c632b4995a95f5f42c229899a560"
+      }
     }
   }
 }
