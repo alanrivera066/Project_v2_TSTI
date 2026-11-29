@@ -134,9 +134,12 @@ Herramienta: ChatGPT mediante Codex; modelo exacto del asistente no verificado.
 El usuario solicitó actualizar Varias secciones en el repositorio
 
 ## Avance 2 local
-Codex revisó las etiquetas de Alan, la A4 de Luis y el código anterior. Integró el servicio con el motor local y el validador de Alan. Preparó el saneamiento, la comparación de versiones, las pruebas, el flujo de comprobación y la documentación. Las evidencias internas se distinguen del intercambio entre equipos. Las notas humanas, la narración y las coevaluaciones corresponden a las personas del equipo. Se descartó la duplicación de interfaces y se reutilizaron las pruebas del producto.
+Luis — Integración del producto en el Avance 2
+¿Para qué usé la IA? En la Actividad 4 le pedí ayuda a ChatGPT para diseñar la pantalla donde el usuario elige un archivo de Python y decide si autoriza que Ruff lo revise. Ruff es una herramienta que lee el código y señala posibles errores sin ejecutarlo. Para el Avance 2 aporté esa pantalla y su sistema de permisos.
 
-Al revisar la primera pasada, el evaluador señalaba un correo en un decorador de FastAPI porque examinaba el salto de línea serializado junto al signo @. Se corrigió la medición para leer cada campo como texto y se añadieron dos comprobaciones: el decorador válido y un correo de muestra dentro del artefacto. Los dos motores se califican con esa misma regla.
+¿Qué decisión tomé? Decidí que seleccionar un archivo y autorizar su revisión fueran dos pasos separados. Primero aparece el nombre del archivo. Así, si el usuario se equivocó al elegirlo, todavía puede pulsar «Rechazar». En la Actividad 4 también probé que un permiso ya utilizado no pudiera usarse una segunda vez.
+
+¿Qué evidencia tengo? En el registro de la aplicación quedaron guardados dos ejemplos. La revisión de importacion.py pasó de «pendiente» a «ejecutada» después de recibir autorización. La de variable.py quedó como «rechazada» y se detuvo. Estos registros muestran cómo responde la pantalla que aporté ante cada decisión.
 
 Entrada original de la bitácora de Alan en la etiqueta a4-alanrivera066, commit e9a27a7. Las cifras siguientes pertenecen a sus actividades individuales.
 
