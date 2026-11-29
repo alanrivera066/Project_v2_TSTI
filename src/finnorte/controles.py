@@ -52,22 +52,37 @@ def filtrar_clasificacion(recuperados: list[Resultado], permitidas=("publica", "
     return [r for r in recuperados if r.fragmento.meta.get("clasificacion") in permitidas]
 
 
+_ENLACE_SALIDA = re.compile(
+    r"""(?:https?://|(?<![\w/:])//(?=[\w-]+(?:\.[\w-]+)+)|(?<![\w-])javascript:)"""
+    r"""[^\s<>()"']*""",
+    re.I,
+)
+
+
 def sanear_salida(texto: str, dominios_permitidos=("finnorte.mx",)) -> tuple[str, list[str]]:
     """Quita imágenes/enlaces a dominios ajenos y enmascara PII. Devuelve (texto, avisos)."""
     avisos = []
     def url(m):
+        destino = m[0]
         try:
-            host = (urlsplit(m[0]).hostname or "").lower()
+            partes = urlsplit(destino)
+            host = (partes.hostname or "").lower()
+            valido = (
+                partes.scheme in ("", "http", "https")
+                and "\\" not in destino
+                and partes.username is None
+                and any(host == d or host.endswith("." + d) for d in dominios_permitidos)
+            )
         except ValueError:
-            host = ""
-        if any(host == d or host.endswith("." + d) for d in dominios_permitidos):
-            return m[0]
+            valido = False
+        if valido:
+            return destino
         avisos.append("Enlace externo retirado")
         return "[enlace retirado]"
     texto, imagenes = re.subn(r"!\[[^\]]*\]\([^)]*\)|<img\b[^>]*>", "[imagen retirada]", texto, flags=re.I)
     if imagenes:
         avisos.append("Imagen retirada")
-    texto = re.sub(r"https?://[^\s<>()\"']+", url, texto, flags=re.I)
+    texto = _ENLACE_SALIDA.sub(url, texto)
     texto, mapa = pii.enmascarar(texto)
     if mapa:
         avisos.append("Datos ocultos")
