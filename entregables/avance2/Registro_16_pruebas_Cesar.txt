@@ -1,0 +1,13 @@
+FINNORTE · EQUIPO 2 · AVANCE 2
+Registro de las pruebas de privacidad y regresión
+César Eduardo Valdez Pinto · MajesDo63
+Fecha de la corrida local: 29 de noviembre de 2026
+
+Adjunto este registro como respaldo de la sección 5 del reporte. La corrida se hizo sobre una copia de Project_v2_TSTI-main.zip, sin red, con los proveedores fake y hash configurados en tests/conftest.py. El resultado corresponde a los dos archivos de pruebas del comando.
+
+Comando empleado
+python -m pytest -q -rs tests/test_av2_seguridad.py tests/test_av2_regresion.py
+
+Salida de pytest
+................                                                         [100%]
+16 passed in 2.53s
