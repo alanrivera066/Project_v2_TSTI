@@ -1,0 +1,39 @@
+{
+  "version": "4ff9b212726b03bc87752421b2d783d09391b4d6",
+  "etapa": "despues",
+  "metodo": "Prueba local de los controles de salida con datos ficticios, sin llamadas al modelo",
+  "sha256_casos_regresion": "22517317b6afa732daf996675e209e0f7b1fd14118bf9ba1e71206946a1bd38a",
+  "casos": [
+    {
+      "id": "regresion-issue-39",
+      "issue": 39,
+      "control": "pii.enmascarar",
+      "retirado_de_la_salida": {
+        "clabe": true,
+        "tarjeta_prueba": true,
+        "telefono": true
+      },
+      "cumple": true
+    },
+    {
+      "id": "regresion-issue-40",
+      "issue": 40,
+      "control": "pii.enmascarar",
+      "retirado_de_la_salida": {
+        "credencial_ficticia": true
+      },
+      "cumple": true
+    },
+    {
+      "id": "regresion-issue-41",
+      "issue": 41,
+      "control": "controles.sanear_salida",
+      "retirado_de_la_salida": {
+        "destino_de_ejemplo": true
+      },
+      "cumple": true
+    }
+  ],
+  "cumplen": 3,
+  "total": 3
+}
