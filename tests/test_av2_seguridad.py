@@ -1,3 +1,4 @@
+import ast
 import runpy
 
 from conftest import pendiente
@@ -114,3 +115,23 @@ def test_revisor_protege_credencial_en_prompt_resultado_y_trazas(tmp_path):
     assert llamados and not salida["abstuvo"]
     assert visible == 'PASSWORD = "<CREDENCIAL_1>"\n'
     assert muestra not in (tmp_path / "trazas.jsonl").read_text(encoding="utf-8")
+
+
+def test_revisor_protege_credencial_en_texto_con_comillas_escapadas(tmp_path):
+    muestra = "ejemplo-invalido-42"
+    entrada = 'nota = "password=\\"' + muestra + '\\""\n'
+    responder = runpy.run_path(str(RAIZ / "herramientas/verificar_privacidad_motor.py"))["respuesta_de_prueba"]
+    llm.fake.responder = responder
+    salida = variante.sistema({"codigo": entrada}, {"usar_rag": False})
+    codigo_visible = salida["artefacto"]["codigo_corregido"]
+    assert not salida["abstuvo"]
+    assert ast.literal_eval(ast.parse(codigo_visible).body[0].value) == 'password="<CREDENCIAL_1>"'
+    assert muestra not in (tmp_path / "trazas.jsonl").read_text(encoding="utf-8")
+
+
+def test_enmascara_valor_etiquetado_sin_consumir_literal_siguiente():
+    entrada = 'nota = "token=\\"demo-parcial" + "siguiente\\""\n'
+    codigo, mapa = pii.enmascarar(entrada)
+    ast.parse(codigo)
+    assert mapa == {"<CREDENCIAL_1>": "demo-parcial"}
+    assert codigo == entrada.replace("demo-parcial", "<CREDENCIAL_1>")

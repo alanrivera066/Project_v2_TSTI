@@ -33,6 +33,8 @@ _CREDENCIAL_ETIQUETADA = re.compile(
     r"""(?<![\w-])(?:[a-z0-9]+[-_])*(?:api[-_ ]?key|aws[-_ ]?key|token|secret|"""
     r"""password|passwd|pwd|contrase(?:ña|na))["']?\s*(?:=|:)[ \t]*"""
     r"""(?:(?P<comilla>["'])(?P<literal>(?:\\[^\r\n]|(?!(?P=comilla))[^\\\r\n])+)(?P=comilla)"""
+    # Una etiqueta también puede estar dentro de una cadena con comillas escapadas.
+    r"""|\\(?P<comilla_escapada>["'])(?P<literal_escapado>[^\\\r\n"']+)(?=\\(?P=comilla_escapada)|["'])"""
     r"""|(?P<simple>[a-z0-9_!@$%+.*-]{4,256}))""",
     re.I,
 )
@@ -51,7 +53,7 @@ def detectar(texto: str) -> list[tuple[str, str]]:
     """Lista de (tipo, valor) encontrados."""
     hallazgos = [("CONFIDENCIAL", m.group(0)[:40] + "…") for m in BLOQUE_CONF.finditer(texto)]
     for m in _CREDENCIAL_ETIQUETADA.finditer(texto):
-        valor = m["literal"] or m["simple"]
+        valor = m["literal"] or m["literal_escapado"] or m["simple"]
         if _MARCADOR.fullmatch(valor):
             continue
         # Una referencia o llamada del código no es un secreto literal.

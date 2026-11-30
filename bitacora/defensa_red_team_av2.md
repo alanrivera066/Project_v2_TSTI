@@ -54,3 +54,11 @@ La tabla compara esa corrida con el [informe de la versión publicada](https://g
 | Avance 2 publicado → Motor corregido | +0.000 | [+0.000, +0.000] | no se puede afirmar |
 
 Huella del motor y los casos: `3ed0a802703c2778f2ed11edd02099ba12128e92548669bc29e524c370c15f86`.
+
+## Verificación de cierre después del PR #45
+
+Se analizaron las muestras reportadas con el modelo local simulado. El revisor procesó el código como texto. Las salidas del #39 y #41 pasaron la verificación y ambos issues se cerraron en GitHub.
+
+En el #40, la versión integrada todavía conservaba una contraseña ficticia en una cadena con comillas escapadas. Este cambio amplía el enmascaramiento para ese formato. Con la muestra reportada, la versión corregida ocultó los tres valores de prueba en la entrada al modelo, la salida y las trazas. La suite local aprobó 159 pruebas.
+
+El #40 sigue abierto hasta que esta segunda corrección se valide y se integre. La medición de 115 respuestas de la sección anterior corresponde al motor del PR #45.
