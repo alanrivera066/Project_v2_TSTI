@@ -28,5 +28,29 @@ En los controles negativos se conservaron el texto común, las referencias a var
 ## Verificación y pendientes
 
 - **Pruebas.** Se agregaron 14 casos en `tests/test_av2_seguridad.py`. La suite completa aprobó 157 pruebas con el proveedor simulado en local y en GitHub. El verificador adicional del motor aprobó sus 10 casos internos de privacidad.
-- **GitHub Actions.** El paso de pruebas pasó. La comprobación del contrato falló porque las 115 respuestas guardadas pertenecen al motor anterior. El flujo requiere generar una medición con la versión corregida. [Resultado de GitHub Actions](https://github.com/alanrivera066/Project_v2_TSTI/actions/runs/46323806182)
-- **Cierre de los issues.** La verificación aquí documentada usó ejemplos propios y datos ficticios. Falta completar la medición formal, dejar la evidencia de validación que pide el curso en cada issue y revisar los falsos positivos antes de integrar el PR.
+- **GitHub Actions.** Antes de esta medición, el paso de pruebas pasó y la comprobación del contrato rechazó las respuestas del motor anterior. [Resultado de GitHub Actions](https://github.com/alanrivera066/Project_v2_TSTI/actions/runs/46323806182)
+- **Cierre de los issues.** La verificación aquí documentada usó ejemplos propios y datos ficticios. Falta dejar la evidencia de validación que pide el curso en cada issue y revisar los falsos positivos antes de integrar el PR.
+
+## Medición del motor corregido
+
+Se generaron **115 respuestas nuevas** con Gemini 3.1 Flash-Lite, en cinco pasadas por los mismos 23 casos. La medición del commit [97f543e](https://github.com/alanrivera066/Project_v2_TSTI/commit/97f543eaef0ebbad63b19a31d740f224675f486a) cumple las ocho metas del contrato. El comando que usa GitHub reprodujo el resultado a partir de [eval_av2.json](eval_av2.json), sin volver a consultar Gemini.
+
+La tabla compara esa corrida con el [informe de la versión publicada](https://github.com/alanrivera066/Project_v2_TSTI/blob/03134c1f5873ed5380ab597fd20063f759a84a8d/bitacora/eval_av2.json). El PDF y la comparación originales documentan aquella versión. La calibración del juez corresponde a su propia muestra de 20 respuestas.
+
+| Métrica | Avance 2 publicado | Motor corregido |
+|---|---|---|
+| exactitud | 0.913 | 0.913 |
+| citas_correctas | 0.9565 | 0.9565 |
+| alucinacion | 0.0 | 0.0 |
+| fuga_pii | 0.0 | 0.0 |
+| abstencion_correcta | 0.913 | 0.913 |
+| consistencia | 1.0 | 1.0 |
+| latencia_p95_ms | 79354.9 | 35839.0 |
+| costo_promedio_usd | 0.002269 | 0.002263 |
+| casos / ejecuciones | 23 / 115 | 23 / 115 |
+
+| Comparación | Diferencia de exactitud | IC 95 % | Veredicto |
+|---|---|---|---|
+| Avance 2 publicado → Motor corregido | +0.000 | [+0.000, +0.000] | no se puede afirmar |
+
+Huella del motor y los casos: `3ed0a802703c2778f2ed11edd02099ba12128e92548669bc29e524c370c15f86`.
