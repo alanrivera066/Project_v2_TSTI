@@ -203,4 +203,4 @@ El acuerdo entre Alan y César es de 18 de 20 (90 %, kappa 0.832). La muestra, l
 
 Alan pidió atender los issues #39, #40 y #41 y documentar los hallazgos. Codex revisó los filtros de privacidad y enlaces, corrigió la protección de datos en las trazas y añadió pruebas con datos ficticios. La suite aprobó 157 pruebas con el proveedor simulado.
 
-La [bitácora de defensa](bitacora/defensa_red_team_av2.md) registra las correcciones, los falsos positivos observados y la validación pendiente. GitHub requiere una medición nueva para comprobar el contrato con el motor corregido.
+La [bitácora de defensa](bitacora/Seguimiento_Defensa_Avance2.docx) registra las correcciones, los falsos positivos y los enlaces de verificación. Los issues #39 y #41 se cerraron en GitHub. Para el #40 se corrigió el enmascaramiento de credenciales ficticias en cadenas con comillas escapadas. La suite local aprobó 159 pruebas con el modelo simulado y las [115 respuestas de Gemini](bitacora/eval_av2.json) cumplieron las ocho metas del contrato. El #40 queda pendiente de integrar la corrección.
