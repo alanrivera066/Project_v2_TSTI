@@ -49,7 +49,24 @@ Con asistencia de Codex se contrastaron el documento, el prompt, las validacione
 Los ajustes de mi documento y PDF quedaron publicados e incorporados mediante el [PR #19](https://github.com/alanrivera066/Project_v2_TSTI/pull/19). Estas actualizaciones documentales no representan nuevas ejecuciones del modelo.
 
 ## César
-ChatGPT y Codex / Para comprender mi etapa de parches y analizar el prompt, el validador y las evidencias / Acepté las explicaciones y el apoyo para preparar mi documento / Solicité ajustes en la redacción y agregué mi commit y uso de IA / Con apoyo de Codex se revisaron las versiones del prompt y los resultados guardados, y se comprobaron casos de archivo limpio y sintaxis incorrecta.
+
+**Herramienta utilizada:** ChatGPT mediante Codex.
+
+**¿Para qué la utilicé?**
+
+Para entender cómo funciona mi etapa de parches, revisar el prompt y el validador, y consultar las evidencias que quedaron guardadas en la bitácora.
+
+**¿Qué acepté del apoyo recibido?**
+
+Acepté las explicaciones sobre mi etapa y usé el apoyo para organizar la información de mi documento «Mi etapa».
+
+**¿Qué cambié o pedí ajustar?**
+
+Pedí que la redacción explicara con más claridad lo que hice en esta etapa. También agregué la referencia a mi commit y dejé por escrito cómo usé la IA.
+
+**¿Cómo lo validé?**
+
+Con apoyo de Codex, revisé las versiones del prompt y los resultados guardados en la bitácora. Revisé en particular dos casos: un archivo limpio y otro con un error de sintaxis.
 
 ## Kevin
 Ver «Etapa dictamen · 2026-11-05» al final de este archivo.
