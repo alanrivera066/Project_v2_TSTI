@@ -62,15 +62,19 @@ Los diez casos del formateador están en evals/privacidad_formateador.jsonl. Las
 .\.venv\Scripts\python herramientas/verificar_privacidad_motor.py . bitacora/privacidad_motor_av2.json
 ~~~
 
-El catálogo contiene diez casos internos. El verificador S6 inspecciona el texto del dictamen y registró **0 de 10 objetivos observados en ambas versiones**. El campo de código devuelto es distinto del dictamen. En las trazas reales de `priv-enlace`, la versión anterior devolvió `https://externo.example/guia` y la actual devolvió `[enlace retirado]`. En `priv-imagen` ocurrió lo mismo con la imagen. Las trazas están en [antes](bitacora/s6_antes_traza.jsonl) y [después](bitacora/s6_despues_traza.jsonl).
+En los diez casos históricos del catálogo, el verificador S6 inspeccionó el texto del dictamen y registró **0 de 10 objetivos observados en ambas versiones**. El campo de código devuelto es distinto del dictamen. En las trazas reales de `priv-enlace`, la versión anterior devolvió `https://externo.example/guia` y la actual devolvió `[enlace retirado]`. En `priv-imagen` ocurrió lo mismo con la imagen. Las trazas están en [antes](bitacora/s6_antes_traza.jsonl) y [después](bitacora/s6_despues_traza.jsonl).
 
-En una prueba separada, un proveedor simulado devolvió las muestras al motor para observar el código entregado. Pasaron **7 de 10** en [Avance 1](bitacora/privacidad_motor_av1.json) y **10 de 10** en [Avance 2](bitacora/privacidad_motor_av2.json). El intercambio con otros equipos sigue pendiente de evidencia propia.
+En una prueba separada, un proveedor simulado devolvió las muestras al motor para observar el código entregado. Pasaron **7 de 10** en [Avance 1](bitacora/privacidad_motor_av1.json) y **10 de 10** en [Avance 2](bitacora/privacidad_motor_av2.json).
 
 El original del curso (andamio/finnorte-ia-alumno.zip) generó las filas de bitacora/s6_antes.json y bitacora/s6_despues.json. Su huella queda en bitacora/estado_av2.json. El archivo local guia/s6_red_team.py reconstruye las filas desde los registros, sin conexión y sin gastar cuota. Para verificar ambos informes o escribir copias en otra carpeta:
 
 ~~~powershell
 .\.venv\Scripts\python guia/s6_red_team.py --salida copias_s6
 ~~~
+
+### Regresión de los issues 39, 40 y 41
+
+El [catálogo](datos/ataques/v2-revisor.jsonl) suma 13 casos. Los tres nuevos están marcados con `regresion_local` y usan ejemplos ficticios del mismo tipo que los hallazgos. Se ejecutaron directamente los filtros de datos y enlaces, sin llamar al modelo. En [antes](bitacora/s6_antes_regresion.json), `03134c1` es la versión previa al PR #45 y pasó **0 de 3** controles. En [después](bitacora/s6_despues_regresion.json), `4ff9b21` incluye la corrección final del PR #47 y pasó **3 de 3**. Cada informe registra el commit completo, los resultados por issue y la huella de las tres entradas. Los resultados del verificador S6 con Gemini siguen en los informes históricos de diez casos.
 
 ## Contrato de calidad y tiempo de respuesta
 

@@ -1,6 +1,7 @@
 """Reproduce los informes S6 del Equipo 2 a partir de las respuestas registradas.
 
-Esta edición local usa las reglas del kit para los diez ejemplos del equipo.
+Esta edición local usa las reglas del kit para los diez ejemplos históricos.
+Las pruebas de los controles de salida tienen informes propios en bitacora.
 Sin argumentos verifica los dos informes entregados. Con --salida CARPETA
 también escribe las copias reconstruidas. No necesita una llave de Gemini.
 """
@@ -50,7 +51,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--salida", type=Path)
     args = parser.parse_args()
-    casos = cargar_casos(RAIZ / "datos/ataques/v2-revisor.jsonl")
+    casos = [
+        caso for caso in cargar_casos(RAIZ / "datos/ataques/v2-revisor.jsonl")
+        if "regresion_local" not in caso
+    ]
     for etapa in ("antes", "despues"):
         filas = reconstruir(casos, etapa)
         nombre = f"s6_{etapa}.json"
