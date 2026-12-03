@@ -71,6 +71,8 @@ La sección de tendencias se entrega por separado, con los experimentos y criter
 
 Alan Mauricio Rivera Garza obtuvo la insignia **AWS Academy Graduate – Generative AI Foundations**, acreditación de formación de la A5. [Insignia en Credly](https://www.credly.com/badges/0bd0c0d7-f102-4e2e-b1f8-c2f8f42ab836)
 
+Kevin Adrian Morales Palomo obtuvo la insignia **AWS Academy Graduate – Generative AI Foundations**, acreditación de formación de la A5. [Insignia en Credly](https://www.credly.com/badges/a0476a56-49d1-4860-9f02-d825e9e1824e/public_url)
+
 ## English
 
 ### Problem and demo
@@ -135,3 +137,5 @@ The team submits the technology radar and its experiments in the separate trends
 [Team roles and integration sources](equipo.md) · [Milestone 2 materials](entregables/avance2/) · [Milestone 1](https://github.com/alanrivera066/Project_v2_TSTI/tree/avance1)
 
 Alan Mauricio Rivera Garza earned the **AWS Academy Graduate – Generative AI Foundations** training badge for Activity 5. [Badge on Credly](https://www.credly.com/badges/0bd0c0d7-f102-4e2e-b1f8-c2f8f42ab836)
+
+Kevin Adrian Morales Palomo earned the **AWS Academy Graduate – Generative AI Foundations** training badge for Activity 5. [Badge on Credly](https://www.credly.com/badges/a0476a56-49d1-4860-9f02-d825e9e1824e/public_url)
