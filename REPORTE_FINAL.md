@@ -38,7 +38,6 @@ Cada sección indica **de qué entrega viene** su material y **qué cambió** ha
 - Insignias AWS de Luis y César. Constan las de Alan ([Credly](https://www.credly.com/badges/0bd0c0d7-f102-4e2e-b1f8-c2f8f42ab836)) y Kevin ([Credly](https://www.credly.com/badges/a0476a56-49d1-4860-9f02-d825e9e1824e/public_url)): *AWS Academy Graduate – Generative AI Foundations*.
 - Defensa del red team frente a los ataques del Equipo 1.
 - Retos de la entrega final.
-- Captura de la pantalla del agente con la confirmación. El repositorio solo incluye la captura del ensayo de caída.
 
 # 1. Flujo generativo estructurado
 
@@ -183,7 +182,9 @@ En el agente, comprobar que la propuesta y los avisos correspondan al archivo
 
 ![Interfaz del revisor durante el ensayo de caída: «El motor de revisión no está disponible» y el panel de dictamen vacío.](docs/ensayo_caida.png)
 
-**PENDIENTE:** captura de la pantalla **Agente** con la solicitud de confirmación. No existe en el repositorio.
+![Pantalla «Agente»: argumentos de la acción propuesta y botones para autorizar o rechazar el análisis.](docs/prototipo_agente.png)
+
+*Pantalla «Agente». El agente propone analizar `importacion.py` con Ruff y espera que la persona autorice o rechace la solicitud antes de ejecutar la herramienta.*
 
 # 6. Evidencia de la automatización
 
