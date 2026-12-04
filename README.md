@@ -139,3 +139,6 @@ The team submits the technology radar and its experiments in the separate trends
 Alan Mauricio Rivera Garza earned the **AWS Academy Graduate – Generative AI Foundations** training badge for Activity 5. [Badge on Credly](https://www.credly.com/badges/0bd0c0d7-f102-4e2e-b1f8-c2f8f42ab836)
 
 Kevin Adrian Morales Palomo earned the **AWS Academy Graduate – Generative AI Foundations** training badge for Activity 5. [Badge on Credly](https://www.credly.com/badges/a0476a56-49d1-4860-9f02-d825e9e1824e/public_url)
+
+Luis Alfonso Juárez Amaro earned the **AWS Academy Graduate – Generative AI Foundations** training badge for Activity 5. [Badge on Credly](https://www.credly.com/badges/d44db3ce-7e21-4a1d-8c33-80a88605bd9e/public_url)
+
