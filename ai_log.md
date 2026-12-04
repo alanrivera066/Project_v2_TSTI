@@ -1,6 +1,6 @@
 # Registro de asistencia de IA
 
-ChatGPT
+ChatGPT, Claude Code
 
 ## Luis Alfonso Juárez Amaro — Uso personal de IA
 
@@ -70,8 +70,29 @@ Pedí que la redacción explicara con más claridad lo que hice en esta etapa. T
 
 Con apoyo de Codex, revisé las versiones del prompt y los resultados guardados en la bitácora. Revisé en particular dos casos: un archivo limpio y otro con un error de sintaxis.
 
-## Kevin
-Ver «Etapa dictamen · 2026-11-05» al final de este archivo.
+## Kevin — Uso personal de IA
+
+**Herramienta utilizada:** Claude Code con Claude Opus 5.5 (`claude-opus-5-5`).
+
+**¿Para qué la utilicé?**
+
+En el Laboratorio 2, para redactar los prompts, el código y las pruebas de mi etapa `rev_dictamen`, la cuarta etapa del revisor, que arma el reporte final con los hallazgos explicados y sus parches propuestos. En el Avance 1, para redactar la sección 11 del documento técnico e integrar el dictamen en las secciones 4, 5 y 10 y en el anexo. En la entrega final, para ensamblar el reporte final de 12 secciones y su PDF a partir del material del equipo.
+
+**¿Qué acepté del apoyo recibido?**
+
+- [PR #3](https://github.com/alanrivera066/Project_v2_TSTI/pull/3). Acepté `rev_dictamen.v1` y `v2`, su esquema, `dictamen.py`, `guia/a2_dictamen.py`, los seis casos y las pruebas, tal como los preparó el asistente, sin cambios propios en el código.
+- [PR #5](https://github.com/alanrivera066/Project_v2_TSTI/pull/5). Acepté la redacción de la sección 11 y su integración en el documento del Avance 1, conservando los resultados A/B/C/D del equipo.
+- [PR #59](https://github.com/alanrivera066/Project_v2_TSTI/pull/59). Acepté el [reporte final](REPORTE_FINAL.md) y el [PDF](entregables/final/Reporte_Final_Equipo2.pdf) de 15 páginas, con cada cifra tomada de los archivos del repositorio.
+
+**¿Qué cambié o pedí ajustar?**
+
+Definí el alcance de mi etapa con la lista de la actividad, configuré mi llave en `.env` sin compartirla y autoricé las ejecuciones reales con Gemini. Cuando los resúmenes de la v1 mostraron texto ajeno a los datos, se agregó esa regla al validador y se creó la v2 con una plantilla fija, conservando la v1 sin editar. Ajusté la redacción del uso de IA en «Mi etapa» y en este registro. En la entrega final pedí no inventar datos, marcar como PENDIENTE lo que faltaba, no tocar `src/` y que el asistente me consultara antes de cada acción en el repositorio.
+
+**¿Cómo lo validé?**
+
+La etapa dictamen pasó 92 pruebas sin red y las ejecuciones reales de Gemini 3.1 Flash-Lite quedaron en `bitacora/dictamen/`: la v1 fue válida al primer intento en 1 de 6 flujos y la v2 en 6 de 6. La sección 11 se contrastó con `av1_resumen.json` y `bitacora/dictamen/comparacion.md`, y pasó 92 pruebas en GitHub Actions. Para el reporte final, `pytest -q` dio 159 pruebas aprobadas y revisé el contenido del reporte y del PDF antes de abrir el PR. Alan aprobó y fusionó los PR #3 y #59.
+
+El detalle de cada momento está en «Etapa dictamen · 2026-11-05», «Documento técnico final · 2026-11-05» y «Kevin — Entrega final · 2026-12-03», más abajo en este archivo.
 
 ## Corrección de evidencias · 2026-11-05
 
@@ -251,3 +272,17 @@ Acepté la estructura y las referencias al código y las pruebas. Dejé como pro
 
 ¿Cómo lo verifiqué?
 Contrasté las referencias con el repositorio y pedí ejecutar el experimento del Mini-RAG. La búsqueda híbrida acertó en primer lugar en 5 de 10 consultas, frente a 4 de 10 de la vectorial. Pasaron 141 pruebas en ejecuciones parciales.
+
+## Kevin — Entrega final · 2026-12-03
+
+**Herramienta utilizada:** Claude Code con Claude Opus 5.5 (`claude-opus-5-5`).
+
+**¿Para qué la utilicé?** Para ensamblar el [reporte final](REPORTE_FINAL.md) con las 12 secciones oficiales, la portada y el anexo a partir del material que ya estaba en `main`, generar el [PDF](entregables/final/Reporte_Final_Equipo2.pdf) y comprobar que la suite siguiera en verde.
+
+**¿Qué acepté del apoyo recibido?**
+
+- [PR #59](https://github.com/alanrivera066/Project_v2_TSTI/pull/59) ([commit cb052d4](https://github.com/alanrivera066/Project_v2_TSTI/commit/cb052d4)). Acepté el reporte como lo armó el asistente: cada sección indica de qué entrega viene, qué cambió y de qué archivo sale cada cifra. El PDF se generó con Chrome a partir del markdown y quedó en 15 páginas. En el mismo PR agregué mi insignia AWS al README y al reporte. Alan lo aprobó y lo fusionó.
+
+**¿Qué modifiqué o pedí ajustar?** Pedí no inventar números, citas ni resultados, y marcar como PENDIENTE lo que faltaba: video final, etiqueta, insignias, defensa ante el Equipo 1 y retos. También pedí no tocar `src/`, no subir `.env` ni `bitacora/usuarios.db`, y que el asistente me consultara antes de cada acción dentro del repositorio. La carpeta descargada no era un repositorio Git: el asistente se detuvo, mostró el error y, cuando se lo pedí, clonó el repo para trabajar en la rama `kevin/reporte-final`. Los issues #39 a #41 no se atribuyeron al Equipo 1 porque ningún archivo indica quién los abrió.
+
+**¿Cómo lo validé?** Revisé el contenido del reporte y del PDF antes de abrir el PR. `pytest -q` dio 159 pruebas aprobadas con el proveedor simulado. Las tres ejecuciones de CI en `main` previas al reporte (PR #56, #57 y #58) terminaron en `success`. Se revisaron las 15 páginas del PDF como imágenes. El asistente no hizo llamadas nuevas al modelo del revisor.
