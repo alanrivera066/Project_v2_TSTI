@@ -1,15 +1,15 @@
-# Equipo 2 y fusión del Avance 2
+# Equipo 2 · Entrega final de FinNorte
 
-Variante v2-revisor. Los responsables que siguen corresponden al acuerdo del equipo. La integración y las pruebas de esta copia fueron preparadas con Codex.
+**Materia:** LSCA2318 · **Variante:** `v2-revisor`
 
-| Persona | Responsabilidad acordada | Qué revisar y explicar |
+| Integrante | Aportación al proyecto | Evidencia |
 |---|---|---|
-| Luis | Integración del producto y operación de la demo | Conexión de la interfaz con la API, confirmación, rechazo y evidencia visible |
-| Alan | Evaluación, calibración y configuración de las comprobaciones automáticas | Mismos casos para ambos motores, resultados, acuerdo de los calificadores y reglas del flujo automático |
-| César | Protección de datos y defensa | Filtro documental, saneo, pruebas, registros de antes y después y seguimiento del intercambio de seguridad |
-| Kevin | Verificar main en verde cuando se publique, coordinar la etiqueta avance2, PDF y video, y narrar la demo | Contrastar el video con el reporte y dar voz a la demostración |
+| Luis Alfonso Juárez Amaro | Detección de problemas en Python e integración de la interfaz con la API. Documentó los riesgos y las tendencias, y ejecutó la evaluación del juez sobre las respuestas finales. | [Seguridad y tendencias](RIESGOS_Y_TENDENCIAS.md) · [Resultados del juez](bitacora/revision_juez_final.json) |
+| Alan Mauricio Rivera Garza | Explicación de hallazgos con fuentes, validación, arquitectura y comparación de calidad entre los tres avances. Documentó el costo y el ensayo de caída. | [Calidad](REPORTE_CALIDAD.md) · [Arquitectura y costo](docs/ARQUITECTURA_Y_COSTO.md) |
+| César Eduardo Valdez Pinto | Propuestas de parche y controles de protección de datos. Comprobó el enmascaramiento, la exclusión de documentos confidenciales, la autenticación y la respuesta ante una falla del motor. | [Bitácora de IA](ai_log.md) · [Pruebas de seguridad](tests/test_av2_seguridad.py) |
+| Kevin Adrian Morales Palomo | Etapa de dictamen y coordinación del reporte, el video y la narración de la demo. | [Informe final](entregables/final/Reporte_Final_Equipo2.pdf) · [Presentación del equipo](https://drive.google.com/file/d/1__aEcyNNqhQ8NwSBOi2fLELVlHLc0EM4/view?usp=sharing) |
 
-## Decisión de fusión
+## Integración técnica del Avance 2
 
 Las referencias a3-alanrivera066 y a4-alanrivera066 coinciden en e9a27a7. Se tomó de ellas el control validar_hallazgos que verifica reglas, líneas y fuentes. La API, la interfaz y la confirmación proceden de la A4 local de Luis. Su herramienta limita el análisis a un catálogo, liga el permiso al contenido y permite demostrar un rechazo. Se eligió un solo servicio y una sola pantalla para evitar dos sesiones de usuario. El adaptador llama al motor del equipo en src/finnorte; la etiqueta histórica permanece disponible para la comparación.
 

@@ -8,7 +8,7 @@ Equipo 2 · LSCA2318 · Entrega final · `v2-revisor`
 
 ### Problema y demo
 
-FinNorte ayuda a revisar archivos Python con las reglas internas del proyecto. Después de iniciar sesión, la persona envía código y recibe un dictamen con regla, línea y fuente. Los parches requieren revisión humana. El agente también puede proponer un análisis estático con Ruff, que la persona decide autorizar o rechazar. [Video de la demo](entregables/avance2/Video%20Finnorte.mp4)
+FinNorte ayuda a revisar archivos Python con las reglas internas del proyecto. Después de iniciar sesión, la persona envía código y recibe un dictamen con regla, línea y fuente. Los parches requieren revisión humana. El agente también puede proponer un análisis estático con Ruff, que la persona decide autorizar o rechazar. [Presentación final del equipo · 23:12](https://drive.google.com/file/d/1__aEcyNNqhQ8NwSBOi2fLELVlHLc0EM4/view?usp=sharing)
 
 ### Cómo correrlo en tres comandos
 
@@ -77,7 +77,7 @@ Kevin Adrian Morales Palomo obtuvo la insignia **AWS Academy Graduate – Genera
 
 ### Problem and demo
 
-FinNorte helps reviewers check Python code against the project's internal rules. After signing in, a user submits code and receives findings with a rule, line and source. Suggested patches require human review. The agent can also propose a static check with Ruff, which the user can approve or reject. [Demo video](entregables/avance2/Video%20Finnorte.mp4)
+FinNorte helps reviewers check Python code against the project's internal rules. After signing in, a user submits code and receives findings with a rule, line and source. Suggested patches require human review. The agent can also propose a static check with Ruff, which the user can approve or reject. [Final team presentation · 23:12](https://drive.google.com/file/d/1__aEcyNNqhQ8NwSBOi2fLELVlHLc0EM4/view?usp=sharing)
 
 ### Run it in three commands
 
