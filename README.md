@@ -140,5 +140,7 @@ Alan Mauricio Rivera Garza earned the **AWS Academy Graduate – Generative AI F
 
 Kevin Adrian Morales Palomo earned the **AWS Academy Graduate – Generative AI Foundations** training badge for Activity 5. [Badge on Credly](https://www.credly.com/badges/a0476a56-49d1-4860-9f02-d825e9e1824e/public_url)
 
+Cesar Eduardo Valdez Pinto earned the AWS Academy Graduate – Generative AI Foundations training badge for Activity 5. Badge on Credly [https://www.credly.com/badges/cf897c30-ad35-429a-acc4-cdb1b09e8f6e/public_url](https://www.credly.com/badges/cf897c30-ad35-429a-acc4-cdb1b09e8f6e/public_url)
+
 Luis Alfonso Juárez Amaro earned the **AWS Academy Graduate – Generative AI Foundations** training badge for Activity 5. [Badge on Credly](https://www.credly.com/badges/d44db3ce-7e21-4a1d-8c33-80a88605bd9e/public_url)
 
