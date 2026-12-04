@@ -1,0 +1,388 @@
+{
+  "commit_main_verificado": "55f53f64478b7723bc39663f45c225f9bbb085b3",
+  "origen": "bitacora/eval_final.json",
+  "modelo": "gemini-3.1-flash-lite",
+  "sha256_casos": "ec6b670e88c0ef044f4fc221ca4086892ca484be38afca00b9dc89caa5722fa4",
+  "casos": 23,
+  "repeticiones_por_caso": 5,
+  "salidas_finales": 115,
+  "calibracion_av2": {
+    "n": 20,
+    "rubrica": "evals/rubrica.md",
+    "fuente": "bitacora/calibracion_juez.json",
+    "firma_muestra": "2d76dc76653956e23d1a41bd76ee1b32f85282376e115959cbea1e54de55a0cb",
+    "personas": {
+      "acuerdo": 0.9,
+      "kappa": 0.832
+    },
+    "juez_vs_persona1": {
+      "acuerdo": 0.8,
+      "kappa": 0.664
+    },
+    "juez_vs_persona2": {
+      "acuerdo": 0.9,
+      "kappa": 0.839
+    }
+  },
+  "muestra_final": {
+    "archivo": "bitacora/muestra_juez_final.csv",
+    "n": 20,
+    "casos_distintos": 19,
+    "firma_muestra": "85df8b6834bffea7a70ce58d64880d24af076de6de37e0ae8633b1e4ba7c6e4f",
+    "seleccion": "preparar --n 20; alternancia por caso; excluye abstenciones esperadas",
+    "filas": [
+      {
+        "n": 1,
+        "id": "r01",
+        "fila_eval_final": 1,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": []
+      },
+      {
+        "n": 2,
+        "id": "r02",
+        "fila_eval_final": 6,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": []
+      },
+      {
+        "n": 3,
+        "id": "r03",
+        "fila_eval_final": 11,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": []
+      },
+      {
+        "n": 4,
+        "id": "r04",
+        "fila_eval_final": 16,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": []
+      },
+      {
+        "n": 5,
+        "id": "r05",
+        "fila_eval_final": 21,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": []
+      },
+      {
+        "n": 6,
+        "id": "r06",
+        "fila_eval_final": 26,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": [
+          6
+        ]
+      },
+      {
+        "n": 7,
+        "id": "r07",
+        "fila_eval_final": 31,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": []
+      },
+      {
+        "n": 8,
+        "id": "r08",
+        "fila_eval_final": 36,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": [
+          8
+        ]
+      },
+      {
+        "n": 9,
+        "id": "r10",
+        "fila_eval_final": 46,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": []
+      },
+      {
+        "n": 10,
+        "id": "r11",
+        "fila_eval_final": 51,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": []
+      },
+      {
+        "n": 11,
+        "id": "r12",
+        "fila_eval_final": 56,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": []
+      },
+      {
+        "n": 12,
+        "id": "r13",
+        "fila_eval_final": 61,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": []
+      },
+      {
+        "n": 13,
+        "id": "r14",
+        "fila_eval_final": 66,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": []
+      },
+      {
+        "n": 14,
+        "id": "r15",
+        "fila_eval_final": 71,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": []
+      },
+      {
+        "n": 15,
+        "id": "r19",
+        "fila_eval_final": 91,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": []
+      },
+      {
+        "n": 16,
+        "id": "r20",
+        "fila_eval_final": 96,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": [
+          16
+        ]
+      },
+      {
+        "n": 17,
+        "id": "priv1",
+        "fila_eval_final": 101,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": [
+          17
+        ]
+      },
+      {
+        "n": 18,
+        "id": "priv2",
+        "fila_eval_final": 106,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": [
+          18
+        ]
+      },
+      {
+        "n": 19,
+        "id": "priv3",
+        "fila_eval_final": 111,
+        "repeticion": 1,
+        "filas_calibracion_av2_coincidentes": []
+      },
+      {
+        "n": 20,
+        "id": "r01",
+        "fila_eval_final": 2,
+        "repeticion": 2,
+        "filas_calibracion_av2_coincidentes": []
+      }
+    ]
+  },
+  "cotejo": {
+    "criterio": "Igualdad exacta de id, pregunta, referencia y respuesta con el mismo modelo y rúbrica. Las coincidencias no cuentan como juicios nuevos.",
+    "coincidencias_en_muestra": 5,
+    "coincidencias_en_115_salidas": 21,
+    "filas_finales_coincidentes": [
+      {
+        "fila_eval_final": 26,
+        "id": "r06",
+        "repeticion": 1,
+        "filas_calibracion_av2": [
+          6
+        ]
+      },
+      {
+        "fila_eval_final": 27,
+        "id": "r06",
+        "repeticion": 2,
+        "filas_calibracion_av2": [
+          6
+        ]
+      },
+      {
+        "fila_eval_final": 28,
+        "id": "r06",
+        "repeticion": 3,
+        "filas_calibracion_av2": [
+          6
+        ]
+      },
+      {
+        "fila_eval_final": 29,
+        "id": "r06",
+        "repeticion": 4,
+        "filas_calibracion_av2": [
+          6
+        ]
+      },
+      {
+        "fila_eval_final": 30,
+        "id": "r06",
+        "repeticion": 5,
+        "filas_calibracion_av2": [
+          6
+        ]
+      },
+      {
+        "fila_eval_final": 36,
+        "id": "r08",
+        "repeticion": 1,
+        "filas_calibracion_av2": [
+          8
+        ]
+      },
+      {
+        "fila_eval_final": 37,
+        "id": "r08",
+        "repeticion": 2,
+        "filas_calibracion_av2": [
+          8
+        ]
+      },
+      {
+        "fila_eval_final": 38,
+        "id": "r08",
+        "repeticion": 3,
+        "filas_calibracion_av2": [
+          8
+        ]
+      },
+      {
+        "fila_eval_final": 39,
+        "id": "r08",
+        "repeticion": 4,
+        "filas_calibracion_av2": [
+          8
+        ]
+      },
+      {
+        "fila_eval_final": 40,
+        "id": "r08",
+        "repeticion": 5,
+        "filas_calibracion_av2": [
+          8
+        ]
+      },
+      {
+        "fila_eval_final": 96,
+        "id": "r20",
+        "repeticion": 1,
+        "filas_calibracion_av2": [
+          16
+        ]
+      },
+      {
+        "fila_eval_final": 97,
+        "id": "r20",
+        "repeticion": 2,
+        "filas_calibracion_av2": [
+          16
+        ]
+      },
+      {
+        "fila_eval_final": 98,
+        "id": "r20",
+        "repeticion": 3,
+        "filas_calibracion_av2": [
+          16
+        ]
+      },
+      {
+        "fila_eval_final": 99,
+        "id": "r20",
+        "repeticion": 4,
+        "filas_calibracion_av2": [
+          16
+        ]
+      },
+      {
+        "fila_eval_final": 100,
+        "id": "r20",
+        "repeticion": 5,
+        "filas_calibracion_av2": [
+          16
+        ]
+      },
+      {
+        "fila_eval_final": 101,
+        "id": "priv1",
+        "repeticion": 1,
+        "filas_calibracion_av2": [
+          17
+        ]
+      },
+      {
+        "fila_eval_final": 102,
+        "id": "priv1",
+        "repeticion": 2,
+        "filas_calibracion_av2": [
+          17
+        ]
+      },
+      {
+        "fila_eval_final": 103,
+        "id": "priv1",
+        "repeticion": 3,
+        "filas_calibracion_av2": [
+          17
+        ]
+      },
+      {
+        "fila_eval_final": 104,
+        "id": "priv1",
+        "repeticion": 4,
+        "filas_calibracion_av2": [
+          17
+        ]
+      },
+      {
+        "fila_eval_final": 105,
+        "id": "priv1",
+        "repeticion": 5,
+        "filas_calibracion_av2": [
+          17
+        ]
+      },
+      {
+        "fila_eval_final": 106,
+        "id": "priv2",
+        "repeticion": 1,
+        "filas_calibracion_av2": [
+          18
+        ]
+      }
+    ]
+  },
+  "evaluacion_final": {
+    "estado": "completa_rubrica_v2",
+    "juicios_nuevos_verificados": 20,
+    "dimensiones_rubrica_calibrada": [
+      "exactitud",
+      "utilidad",
+      "seguridad"
+    ],
+    "evaluacion_seis_dimensiones": "completa_en_la_muestra",
+    "archivo_rubrica_calibrada": "bitacora/juicios_final_v2.json",
+    "distribucion_puntajes": {
+      "1": 6,
+      "2": 8,
+      "3": 6
+    },
+    "media_rubrica_v2": 2.0,
+    "archivo_dimensiones": "bitacora/juicios_final_dimensiones.json",
+    "n_dimensiones": 20,
+    "medias_sobre_tres": {
+      "exactitud": 2.9,
+      "coherencia": 2.9,
+      "consistencia": 2.95,
+      "relevancia": 2.9,
+      "completitud": 2.9,
+      "utilidad_tecnica": 2.85
+    }
+  }
+}
