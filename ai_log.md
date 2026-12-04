@@ -54,7 +54,9 @@ Los ajustes de mi documento y PDF quedaron publicados e incorporados mediante el
 
 **¿Para qué la utilicé?**
 
-Para entender cómo funciona mi etapa de parches, revisar el prompt y el validador, y consultar las evidencias que quedaron guardadas en la bitácora.
+Para entender cómo funciona mi etapa de parches, revisar el prompt y el validador, y consultar las evidencias que quedaron guardadas en la bitácora y comprobar cinco comportamientos de la versión final (`05be4b2`): enmascaramiento de datos personales, exclusión de documentos confidenciales, inicio de sesión válido, rechazo de solicitudes sin token y respuesta de la API si el motor falla.
+
+Codex ejecutó las pruebas existentes en una copia local con proveedores simulados. El resultado fue `5 passed in 0.43s`.
 
 **¿Qué acepté del apoyo recibido?**
 
