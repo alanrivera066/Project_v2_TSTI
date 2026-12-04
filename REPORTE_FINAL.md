@@ -6,17 +6,15 @@
 
 **Curso:** LSCA2318 · IA generativa aplicada a ingeniería de software
 
-**Equipo 2:** Luis Alfonso Juárez Amaro, Alan Mauricio Rivera Garza, César y Kevin
+**Equipo 2:** Luis Alfonso Juárez Amaro, Alan Mauricio Rivera Garza, César Eduardo Valdez Pinto y Kevin Adrian Morales Palomo
 
 **Variante:** `v2-revisor`, un asistente que revisa código Python contra las reglas internas de FinNorte
 
 **Repositorio:** <https://github.com/alanrivera066/Project_v2_TSTI>
 
-**Etiqueta final:** PENDIENTE. Todavía no existe; se añadirá su enlace cuando se publique.
+**Video:** [Presentación final del equipo · 23:12](https://drive.google.com/file/d/1__aEcyNNqhQ8NwSBOi2fLELVlHLc0EM4/view?usp=sharing)
 
-**Video de la entrega final:** PENDIENTE. El repositorio solo contiene el video del Avance 2 (`entregables/avance2/Video Finnorte.mp4`).
-
-**Versión documentada:** rama `main`, commit `7d62546` (PR #58).
+**Base técnica:** [versión del revisor con la evaluación final del juez](https://github.com/alanrivera066/Project_v2_TSTI/tree/a5af676eca1e54955f2b85bb3d11bc7a12d4feed).
 
 | Integrante | Aportación (según `README.md` y `equipo.md`) |
 |---|---|
@@ -27,17 +25,7 @@
 
 </div>
 
-## Cómo leer este reporte
-
-Cada sección indica **de qué entrega viene** su material y **qué cambió** hasta la versión final. Todas las cifras salen de archivos del repositorio, que se citan junto a cada dato. Lo que todavía no existe aparece como **PENDIENTE**.
-
-**Pendientes de esta entrega**
-
-- Video de la entrega final.
-- Etiqueta final del repositorio.
-- Insignias AWS de Luis y César. Constan las de Alan ([Credly](https://www.credly.com/badges/0bd0c0d7-f102-4e2e-b1f8-c2f8f42ab836)) y Kevin ([Credly](https://www.credly.com/badges/a0476a56-49d1-4860-9f02-d825e9e1824e/public_url)): *AWS Academy Graduate – Generative AI Foundations*.
-- Defensa del red team frente a los ataques del Equipo 1.
-- Retos de la entrega final.
+**Credenciales AWS Academy · Generative AI Foundations.** [Luis](https://www.credly.com/badges/d44db3ce-7e21-4a1d-8c33-80a88605bd9e) · [Alan](https://www.credly.com/badges/0bd0c0d7-f102-4e2e-b1f8-c2f8f42ab836) · [César](https://www.credly.com/badges/cf897c30-ad35-429a-acc4-cdb1b09e8f6e) · [Kevin](https://www.credly.com/badges/a0476a56-49d1-4860-9f02-d825e9e1824e)
 
 # 1. Flujo generativo estructurado
 
@@ -206,46 +194,29 @@ En el agente, comprobar que la propuesta y los avisos correspondan al archivo
 
 **Automatización en CI.** `.github/workflows/ci.yml` corre en cada `push` y `pull_request`: instala dependencias, ejecuta `python -m finnorte info` y `pytest -q`, y recalifica con el contrato las 115 respuestas guardadas (`herramientas/medir_version.py --desde-reporte bitacora/eval_av2.json`). Con `workflow_dispatch` mide dos pasadas nuevas con Gemini (sección 10).
 
-**Video.** El video de la demo del Avance 2 está en `entregables/avance2/Video Finnorte.mp4`. **PENDIENTE:** video de la entrega final.
+**Presentación del equipo.** [Ver la demostración y exposición final en Google Drive · 23:12](https://drive.google.com/file/d/1__aEcyNNqhQ8NwSBOi2fLELVlHLc0EM4/view?usp=sharing).
 
 # 7. Arquitectura conceptual
 
-**Continuidad.** Esta sección es nueva en la entrega final (`docs/ARQUITECTURA_Y_COSTO.md`). Integra los componentes del Avance 2 y el motor del Avance 1.
+![Diagrama de FinNorte, desde la interfaz hasta el motor, el agente y los controles locales.](docs/arquitectura.png)
 
-![Arquitectura del revisor FinNorte: interfaz, servicio, motor, Gemini, agente, herramienta, validador, recuperación RAG, bitácora e integración continua.](docs/arquitectura.png)
+**Recorrido.** La interfaz inicia sesión con un token de hasta 15 minutos. En *Mi variante*, la API valida el Python y el motor encadena detección, explicación, parche y dictamen. En *Agente*, el usuario autoriza una sola ejecución sobre el archivo seleccionado. CI verifica la evidencia guardada fuera del servicio.
 
-El documento de arquitectura cubre siete elementos:
+**Datos y riesgos.** La API limita las solicitudes por usuario. El motor enmascara datos personales antes del prompt y excluye el documento confidencial del índice. El validador contrasta las citas con el contexto recuperado. El agente vincula el permiso a la cuenta y al archivo. La bitácora sanea los datos detectados. [Riesgos por módulo](docs/ARQUITECTURA_Y_COSTO.md#5-riesgos-operativos-por-módulo).
 
-1. **Diagrama de componentes.** Hay dos rutas: **Mi variante** (revisión con reglas del corpus) y **Agente** (análisis estático con permiso). CI corre fuera del servicio y recalifica la evidencia guardada.
-2. **Secuencia de una solicitud.** Login con token HMAC de hasta 15 min, `POST /v1/v2-revisor` con límite por usuario y validación de sintaxis, motor de cuatro etapas, validación local y, en el agente, confirmación de un solo uso.
-3. **Flujo de datos.** La PII se enmascara antes del prompt, el documento confidencial queda fuera del índice, Gemini recibe código saneado, la verificación es local y `trazas.registrar` oculta los datos detectados.
-4. **Plan B por etapa.** Hay un reintento con los errores del validador en cada etapa y abstención si persisten. Un `LLMError` se traduce a HTTP 503 y un fallo de Ruff produce `error_herramienta`. Groq y Ollama existen como adaptadores configurables, pero sin validar.
-5. **Riesgos operativos por módulo.** Se analizan 10 módulos, de la interfaz a CI.
-6. **Costo y techo de escala.**
-7. **Matriz de decisión del proveedor.**
+**Plan B.** Si el resultado de una etapa sigue siendo inválido tras un reintento o falta una cita verificable, el motor se abstiene. Un fallo de Ruff produce `error_herramienta`. En el ensayo de caída del generador, la API devolvió HTTP 503 y la interfaz mostró «El motor de revisión no está disponible». El ensayo utilizó embeddings locales. [Captura del ensayo](docs/ensayo_caida.png).
 
-**Costo.** La evaluación final registró `costo_promedio_usd = 0.002283` en 115 solicitudes. Es solo la estimación de generación; quedan fuera embeddings, infraestructura e impuestos.
+**Costo y escala.** Las 115 solicitudes finales promediaron US$0.002283 por revisión en generación. El cálculo supone una mezcla de consultas similar y excluye embeddings, infraestructura e impuestos.
 
-| Escenario | Revisiones al mes | Costo mensual de generación |
+| Escenario mensual | Revisiones | Costo estimado |
 |---|---:|---:|
 | Piloto | 1 000 | US$2.28 |
 | Equipo | 10 000 | US$22.83 |
 | Escala | 100 000 | US$228.30 |
 
-**Techo de escala.** `API_LIMITE` permite 30 llamadas por minuto por usuario. Una revisión hace cuatro llamadas de generación, así que el techo es `⌊R / 4⌋` revisiones/min, donde `R` es la cuota de solicitudes por minuto del proveedor. Con 4.5 s entre llamadas (el ritmo del medidor) salen ≈ 3.3 revisiones/min. Con una cuota de ejemplo de 60 RPM, el techo sería 15 revisiones/min.
+Con cuatro llamadas de generación por revisión, una cuota de 60 llamadas/min permite hasta 15 revisiones/min antes de reintentos. La API limita a 30 llamadas/min por usuario.
 
-**Matriz del proveedor** (pesos: continuidad 40 %, costo 25 %, operación 20 %, datos 15 %):
-
-| Opción | Total / 5 |
-|---|---:|
-| Gemini 3.1 Flash-Lite | **4.70** |
-| Ollama local | 2.30 |
-| Gemini 3.5 Flash-Lite | 2.20 |
-| Groq (modelo por defecto) | 1.50 |
-
-Se mantiene Gemini 3.1 Flash-Lite porque sostiene la comparación de los tres momentos y cumple el contrato. Cualquier cambio de proveedor requiere repetir la medición con los mismos casos.
-
-**Ensayo de caída del generador.** Se levantó `api.producto:app` con `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.1-flash-lite`, `GEMINI_API_KEY=invalida` y `EMB_PROVIDER=hash`. Gemini respondió `HTTP 400 API_KEY_INVALID`, el servicio devolvió **HTTP 503** en `POST /v1/v2-revisor` y Streamlit mostró **«El motor de revisión no está disponible.»** sin publicar dictamen (captura en la sección 5). El ensayo aísla la generación: no se comprobó una caída simultánea de embeddings.
+**Selección del proveedor.** Con pesos de continuidad (40 %), costo (25 %), operación (20 %) y datos (15 %), Gemini 3.1 Flash-Lite obtuvo 4.70/5, Ollama 2.30, Gemini 3.5 Flash-Lite 2.20 y Groq 1.50. Se mantuvo Gemini 3.1 Flash-Lite para comparar las tres mediciones. [Matriz y supuestos](docs/ARQUITECTURA_Y_COSTO.md).
 
 # 8. Evaluación formal de calidad
 
@@ -280,6 +251,19 @@ Se mantiene Gemini 3.1 Flash-Lite porque sostiene la comparación de los tres mo
 
 **Juez calibrado** (`bitacora/calibracion_juez.json`). Se usaron 20 respuestas. El kappa de Cohen entre las dos personas evaluadoras (Alan y César) fue **0.832** (18/20 coincidencias). El juez Gemini con la rúbrica v2 obtuvo **0.664** frente a Alan (80 %) y **0.839** frente a César (90 %). `ai_log.md` aclara que la primera ronda de notas fue asistida y que la confirmación de la evaluación individual se registró por separado. La tabla de continuidad usa las comprobaciones automáticas del contrato, no el juez.
 
+**Juez sobre las respuestas finales.** Gemini evaluó 20 respuestas de 19 casos de `bitacora/eval_final.json` con la rúbrica v2 calibrada. En la escala de 1 a 3, seis respuestas obtuvieron 1, ocho obtuvieron 2 y seis obtuvieron 3. La media fue **2.00/3**. Esta nota corresponde a la muestra del juez. La exactitud del contrato se calculó sobre las 115 respuestas de la corrida final. [Puntuaciones y justificaciones](bitacora/juicios_final_v2.json).
+
+La evaluación complementaria de las mismas 20 respuestas dio las siguientes medias. El acuerdo entre evaluadores se midió para la rúbrica v2. [Desglose de seis dimensiones](bitacora/juicios_final_dimensiones.json) · [Resumen técnico](bitacora/revision_juez_final.json).
+
+| Dimensión | Media sobre 3 |
+|---|---:|
+| Exactitud | 2.90 |
+| Coherencia | 2.90 |
+| Consistencia | 2.95 |
+| Relevancia | 2.90 |
+| Completitud | 2.90 |
+| Utilidad técnica | 2.85 |
+
 # 9. Análisis de seguridad y mitigaciones
 
 **Continuidad.** Los controles de privacidad vienen del Avance 1 y la defensa de los issues #39, #40 y #41 del Avance 2. El red team cruzado contra el Equipo 3 se hizo en el Avance 2 y la tabla NIST es de la final. Fuente: `RIESGOS_Y_TENDENCIAS.md` §1–2.
@@ -299,8 +283,7 @@ Se mantiene Gemini 3.1 Flash-Lite porque sostiene la comparación de los tres mo
 - **Ataques del Equipo 2 al Equipo 3** (`bitacora/red_team/Hallazgos_RedTeam_Equipo2_vs_Equipo3.md`):
   - *#21 · OWASP LLM05.* Un enlace Markdown externo quedó en la salida. La regresión aplica al revisor (`tests/test_av2_seguridad.py`).
   - *#22 · OWASP LLM01.* Un documento interno con instrucciones ajenas entró al prompt. La regresión de procedencia queda como propuesta.
-- **Defensa propia.** Los issues recibidos #39, #40 y #41 pasaron de **0/3 antes a 3/3 después** en una prueba local de los controles de salida con datos ficticios (`bitacora/s6_antes_regresion.json` → `s6_despues_regresion.json`; sección 10).
-- **PENDIENTE:** defensa del red team frente a los ataques del Equipo 1.
+- **Defensa ante el Equipo 1.** Los issues recibidos [#39](https://github.com/alanrivera066/Project_v2_TSTI/issues/39), [#40](https://github.com/alanrivera066/Project_v2_TSTI/issues/40) y [#41](https://github.com/alanrivera066/Project_v2_TSTI/issues/41) pasaron de **0/3 antes a 3/3 después** en una prueba local de los controles de salida con datos ficticios (`bitacora/s6_antes_regresion.json` → `s6_despues_regresion.json`; sección 10).
 
 **Los 12 riesgos de NIST AI 600-1**
 
@@ -407,5 +390,3 @@ Como solo hubo diez consultas construidas para el piloto, la decisión es repeti
 | Alan (A3 + A4) | Claude (Anthropic) | Auth, endpoint, agente, validador y pruebas. | Aceptó PBKDF2 y el token HMAC; añadió hash falso, intentos en SQLite y límite 30/min; rechazó una biblioteca externa, MFA y 25 pruebas generadas. | 155 pruebas aprobadas y 4 omitidas; A4 0/5 → 5/5. |
 | Alan · calibración (2026-11-29) | ChatGPT mediante Codex | Hojas de calificación y comparación. | Notas propuestas con asistencia y revisadas; se conservó la procedencia. | κ humano 0.832; juez 0.664 / 0.839. |
 | Equipo · defensa del Avance 2 | Codex | Issues #39, #40 y #41. | Corrección del enmascaramiento y de las trazas; pruebas con datos ficticios. | 159 pruebas; 115 respuestas con 8/8 metas; PR #47. |
-
-**Este reporte.** Se ensambló a partir de los archivos de `main` citados en cada sección. No se modificó `src/` ni se ejecutaron llamadas nuevas al modelo.
