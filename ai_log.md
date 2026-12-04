@@ -238,3 +238,14 @@ La [bitácora de defensa](bitacora/Seguimiento_Defensa_Avance2%20%283%29.docx) r
 **¿Qué modifiqué o pedí ajustar?** Pedí mantener los mismos casos, repeticiones y modelo en la evaluación final para poder compararla con los avances. En la sección 5 pedí usar la captura real, describir lo que la persona debe autorizar o rechazar y retirar de la lista de pendientes solo esa captura.
 
 **¿Cómo lo validé?** Codex comprobó que los tres informes contienen los mismos 23 casos con la misma huella SHA-256, cinco repeticiones por caso y 115 respuestas por momento. El ensayo de caída documentó un HTTP 503 y el aviso «El motor de revisión no está disponible» en Streamlit. Para el PR #60, Codex verificó que la captura y su pie aparecen en la página 7 de un PDF de 15 páginas y ejecutó `pytest -q`, con 159 pruebas aprobadas.
+
+Proyecto final · Bitácora de IA · Luis
+
+¿Para qué la utilicé?
+Para redactar mi sección de seguridad, tendencias y uso responsable de FinNorte, integrar los hallazgos del red team y documentar los 12 riesgos de NIST.
+
+¿Qué acepté o ajusté?
+Acepté la estructura y las referencias al código y las pruebas. Dejé como propuesta la prueba de procedencia del corpus.
+
+¿Cómo lo verifiqué?
+Contrasté las referencias con el repositorio y pedí ejecutar el experimento del Mini-RAG. La búsqueda híbrida acertó en primer lugar en 5 de 10 consultas, frente a 4 de 10 de la vectorial. Pasaron 141 pruebas en ejecuciones parciales.
