@@ -221,3 +221,20 @@ El acuerdo entre Alan y César es de 18 de 20 (90 %, kappa 0.832). La muestra, l
 Alan pidió atender los issues #39, #40 y #41 y documentar los hallazgos. Codex revisó los filtros de privacidad y enlaces, corrigió la protección de datos en las trazas y añadió pruebas con datos ficticios. La suite aprobó 157 pruebas con el proveedor simulado.
 
 La [bitácora de defensa](bitacora/Seguimiento_Defensa_Avance2%20%283%29.docx) registra las correcciones, los falsos positivos y los enlaces de verificación. Los issues #39 y #41 se cerraron en GitHub. Para el #40 se corrigió el enmascaramiento de credenciales ficticias en cadenas con comillas escapadas. La suite local aprobó 159 pruebas con el modelo simulado y las [115 respuestas de Gemini](bitacora/eval_av2.json) cumplieron las ocho metas del contrato. La corrección final del #40 se integró mediante el PR #47 en el commit 4ff9b21 y el issue quedó cerrado. Los issues #39, #40 y #41 cuentan con comentarios que documentan el resultado de la verificación y enlazan sus pruebas.
+
+## Alan — Entrega final · 2026-12-03
+
+**Herramienta utilizada:** ChatGPT mediante Codex.
+
+**¿Para qué la utilicé?** Para ejecutar y documentar la evaluación final del revisor, preparar la documentación técnica y el README, y publicar en GitHub los cambios de la entrega.
+
+**¿Qué acepté del apoyo recibido?**
+
+- [PR #56](https://github.com/alanrivera066/Project_v2_TSTI/pull/56). Incorporé la [medición final](bitacora/eval_final.json) y el [reporte de calidad](REPORTE_CALIDAD.md), con una tabla de Avance 1, Avance 2 y Final y los intervalos de confianza del 95 %.
+- [PR #57](https://github.com/alanrivera066/Project_v2_TSTI/pull/57). Incorporé la documentación de [arquitectura y costo](docs/ARQUITECTURA_Y_COSTO.md), el [diagrama](docs/arquitectura.png), la [captura del ensayo de caída](docs/ensayo_caida.png), la [documentación de componentes](docs/COMPONENTES.md) y el [README bilingüe](README.md).
+- [PR #58](https://github.com/alanrivera066/Project_v2_TSTI/pull/58). Publiqué la sección de [riesgos y tendencias](RIESGOS_Y_TENDENCIAS.md) que redactó Luis.
+- [PR #60](https://github.com/alanrivera066/Project_v2_TSTI/pull/60). Tomé la [captura del prototipo Agente](docs/prototipo_agente.png) antes de autorizar el análisis de `importacion.py`. Con apoyo de Codex, la incorporé en la sección 5 del [reporte final](REPORTE_FINAL.md) y regeneré el [PDF](entregables/final/Reporte_Final_Equipo2.pdf).
+
+**¿Qué modifiqué o pedí ajustar?** Pedí mantener los mismos casos, repeticiones y modelo en la evaluación final para poder compararla con los avances. En la sección 5 pedí usar la captura real, describir lo que la persona debe autorizar o rechazar y retirar de la lista de pendientes solo esa captura.
+
+**¿Cómo lo validé?** Codex comprobó que los tres informes contienen los mismos 23 casos con la misma huella SHA-256, cinco repeticiones por caso y 115 respuestas por momento. El ensayo de caída documentó un HTTP 503 y el aviso «El motor de revisión no está disponible» en Streamlit. Para el PR #60, Codex verificó que la captura y su pie aparecen en la página 7 de un PDF de 15 páginas y ejecutó `pytest -q`, con 159 pruebas aprobadas.
