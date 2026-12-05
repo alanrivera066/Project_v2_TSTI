@@ -14,7 +14,7 @@
 
 **Video:** [Presentación final del equipo · 23:12](https://drive.google.com/file/d/1__aEcyNNqhQ8NwSBOi2fLELVlHLc0EM4/view?usp=sharing)
 
-**Base técnica:** [versión del revisor con la evaluación final del juez](https://github.com/alanrivera066/Project_v2_TSTI/tree/a5af676eca1e54955f2b85bb3d11bc7a12d4feed).
+**Base técnica:** [Etiqueta de entrega `final`](https://github.com/alanrivera066/Project_v2_TSTI/tree/final).
 
 | Integrante | Aportación (según `README.md` y `equipo.md`) |
 |---|---|
@@ -33,12 +33,14 @@
 
 **Etapas.** `sistema()` en `variante.py` ejecuta **detectar → explicar → parche → dictamen**. Cada etapa usa la salida de la anterior: explicar recibe a detectar, parche recibe a explicar y dictamen recibe a explicar y parche.
 
-| Etapa | Responsable | Versiones en `prompts/` | Versión en producción (`version_prompt = 2`) | Esquema |
+| Etapa | Responsable | Versiones en `prompts/` | Versión en producción | Esquema |
 |---|---|---|---|---|
-| detectar | Luis | v1–v4 | v4 | `rev_detectar.schema.json` |
-| explicar | Alan | v1–v5 | v5 | `rev_explicar_av1.schema.json` |
-| parche | César | v1–v5 | v5 | `rev_parche.schema.json` |
-| dictamen | Kevin | v1–v2 | v2 | `rev_dictamen.schema.json` |
+| detectar | Luis | v1–v4 | v4 | `rev_detectar` |
+| explicar | Alan | v1–v5 | v5 | `rev_explicar_av1` |
+| parche | César | v1–v5 | v5 | `rev_parche` |
+| dictamen | Kevin | v1–v2 | v2 | `rev_dictamen` |
+
+Cada nombre de la columna «Esquema» corresponde a `prompts/esquemas/<nombre>.schema.json`.
 
 **Prompts versionados.** Cada prompt es un archivo `prompts/<id>.v<N>.md`. Su encabezado declara `id`, `version`, `salida: json`, `esquema` y un campo `cambios` con la razón medida de la nueva versión. Las versiones anteriores se conservan sin editar. Algunos cambios registrados:
 
@@ -50,7 +52,7 @@
 
 **Validación y reintento.** `Pipeline.ejecutar` valida cada salida contra su esquema JSON y luego contra la regla de negocio de la etapa (`validar_detectar`, `validar_explicar`, `validar_parche`, `validar_dictamen`). Por defecto hay un reintento (`reintentos = 1`), al que se le pasan los errores del validador. Si el error persiste, el flujo se detiene y devuelve una abstención para revisión humana. Cada intento queda registrado en las trazas con su prompt, sus errores y su modelo.
 
-**Cambios hasta la final.** En el Avance 1 se midieron las configuraciones A/B/C/D en 240 ejecuciones con Gemini 3.1 Flash-Lite. La exactitud fue 0.60 / 0.70 / 0.75 / 0.95 (`ai_log.md`; `bitacora/av1_gemini31_20261105/`). La versión final usa la configuración por defecto: prompts v2, RAG, controles y dictamen.
+**Cambios hasta la final.** En el Avance 1 se midieron las configuraciones A/B/C/D en 240 ejecuciones con Gemini 3.1 Flash-Lite. La exactitud fue 0.60 / 0.70 / 0.75 / 0.95 (`ai_log.md`; `bitacora/av1_gemini31_20261105/`). La versión final usa la configuración por defecto: las versiones de producción de la tabla, RAG, controles y dictamen.
 
 # 2. Contextualización con Mini-RAG
 
@@ -90,6 +92,8 @@ En la final hubo 10 abstenciones en respuestas que debían continuar y ninguna r
 | **Autenticación** (`api/auth.py`) | PBKDF2-HMAC-SHA256, `compare_digest` y un token HMAC con vigencia de hasta 15 min. | Comparar contra un hash de prueba si el usuario no existe y guardar los intentos en SQLite durante la ventana de bloqueo. | Una biblioteca externa para el hash, MFA y sesiones adicionales, por estar fuera del alcance. |
 | **Herramienta Ruff y confirmación** (`herramientas.py`, `agente_servicio.py`) | Ruff y el permiso humano en dos pasos (diseño de Luis con ChatGPT). | Separar la selección del archivo de la autorización y usar un catálogo fijo con las reglas `E9,F`. | Ejecutar al seleccionar un archivo. También se comprobó que el consentimiento no se reutilice. |
 | **Validador local** (`validador.py`, `validador_revisor.py`) | `validar_hallazgos` de la A4 de Alan. | Ajuste del prompt y de los identificadores `sec-XX`: la primera corrida dio 0 de 5 y la segunda 5 de 5. | La ruta del archivo como cita de una regla. |
+
+**Análisis de código con IA.** Luis usó ChatGPT para revisar la separación entre proponer un análisis y ejecutar Ruff. Al integrar el agente se conservó el comportamiento acordado: seleccionar un archivo no ejecuta la herramienta, rechazar cierra la solicitud y un permiso válido solo sirve una vez para la cuenta que lo solicitó. Las pruebas de decisión negativa, confirmación única y conservación de la copia del archivo verifican esos efectos observables. La suite del agente dio 14 pruebas aprobadas. [Registro de diseño](ai_log.md) · [Pruebas del agente](tests/producto/test_a4_agente.py).
 
 El registro individual de Alan menciona reglas `S` de Ruff en un prototipo anterior. La versión fusionada usa `E9,F`.
 
@@ -166,13 +170,17 @@ En el agente, comprobar que la propuesta y los avisos correspondan al archivo
 4. Si se autoriza dentro de plazo, Ruff lee la copia original y el validador comprueba sus avisos. Si se rechaza o vence, la solicitud se cierra.
 5. Se repite con `variable.py` y se rechaza. Según `ai_log.md` (Luis, Avance 2), la bitácora de la pantalla mostró `importacion.py` de «pendiente» a «ejecutada» y `variable.py` como «rechazada».
 
-**Captura disponible.** `docs/ensayo_caida.png` muestra la interfaz en el modo **Mi variante** durante el ensayo de caída del generador (sección 7).
+![Propuesta de Ruff en espera de autorización](docs/prototipo_agente.png)
 
-![Interfaz del revisor durante el ensayo de caída: «El motor de revisión no está disponible» y el panel de dictamen vacío.](docs/ensayo_caida.png)
+**Revisión verificada.** Revisión de `tokens.py` en «Mi variante» (video final, 14:11). El dictamen muestra «Validador local · verificado». La línea 6 remite a SEC-09 (`sec-09#0`) y la línea 10 a SEC-06 (`sec-06#0`).
 
-![Pantalla «Agente»: argumentos de la acción propuesta y botones para autorizar o rechazar el análisis.](docs/prototipo_agente.png)
+![Dictamen verificado con regla, línea y fuente](entregables/final/evidencias/mi-variante.png)
 
-*Pantalla «Agente». El agente propone analizar `importacion.py` con Ruff y espera que la persona autorice o rechace la solicitud antes de ejecutar la herramienta.*
+**Bitácora del agente.** En la misma presentación (18:28), la decisión para `importacion.py` figura como «ejecutada» y la de `variable.py` como «rechazada». Las propuestas aparecen antes de sus decisiones.
+
+![Bitácora de ejecuciones del video final](entregables/final/evidencias/bitacora-agente.png)
+
+[Video final](https://drive.google.com/file/d/1__aEcyNNqhQ8NwSBOi2fLELVlHLc0EM4/view?usp=sharing) · [Captura de la propuesta antes de autorizar](docs/prototipo_agente.png) · [Ensayo de caída](docs/ensayo_caida.png).
 
 # 6. Evidencia de la automatización
 
@@ -184,6 +192,8 @@ En el agente, comprobar que la propuesta y los avisos correspondan al archivo
 .\iniciar_avance2.ps1 -ArchivoGemini "C:\ruta\a\tu-llave.txt"
 ```
 
+**Plataforma.** El lanzador está preparado para Windows. Usa PowerShell, la ruta `.venv\\Scripts\\python.exe` y `Start-Process`.
+
 **Recorrido verificable** en `http://127.0.0.1:8501`:
 
 1. Crear una cuenta ficticia e iniciar sesión.
@@ -192,7 +202,30 @@ En el agente, comprobar que la propuesta y los avisos correspondan al archivo
 4. Repetir con `variable.py` y rechazar la solicitud.
 5. La bitácora de la pantalla muestra ambos estados.
 
+**Salida comprobada del recorrido.** Esta consulta de PowerShell lee el registro de la demo del Avance 2 y muestra la revisión y las decisiones finales. La captura de §5 documenta esos mismos estados en la demo final.
+
+```powershell
+Get-Content bitacora/demo_av2.jsonl | ConvertFrom-Json |
+  Where-Object tipo -ne propuesta | Format-Table tipo,archivo,estado,validacion
+```
+
+```text
+tipo      archivo         estado     validacion
+revision  tokens.py                  verificado
+decision  importacion.py  ejecutada  verificado
+decision  variable.py     rechazada  verificado
+```
+
 **Automatización en CI.** `.github/workflows/ci.yml` corre en cada `push` y `pull_request`: instala dependencias, ejecuta `python -m finnorte info` y `pytest -q`, y recalifica con el contrato las 115 respuestas guardadas (`herramientas/medir_version.py --desde-reporte bitacora/eval_av2.json`). Con `workflow_dispatch` mide dos pasadas nuevas con Gemini (sección 10).
+
+**Corrida de la automatización de calidad (4 de diciembre).** Se ejecutó localmente el paso de recalificación de CI con las respuestas del Avance 2. El comando terminó con código de salida 0 y ocho metas cumplidas.
+
+```
+python herramientas/medir_version.py . av2 --rep 5 `
+  --desde-reporte bitacora/eval_av2.json --contrato contrato_calidad.yaml `
+  --directorio-medicion "$env:TEMP/recalificacion"
+Salida: Recalificación de 115 respuestas guardadas, sin llamadas a Gemini.
+```
 
 **Presentación del equipo.** [Ver la demostración y exposición final en Google Drive · 23:12](https://drive.google.com/file/d/1__aEcyNNqhQ8NwSBOi2fLELVlHLc0EM4/view?usp=sharing).
 
@@ -200,11 +233,20 @@ En el agente, comprobar que la propuesta y los avisos correspondan al archivo
 
 ![Diagrama de FinNorte, desde la interfaz hasta el motor, el agente y los controles locales.](docs/arquitectura.png)
 
-**Recorrido.** La interfaz inicia sesión con un token de hasta 15 minutos. En *Mi variante*, la API valida el Python y el motor encadena detección, explicación, parche y dictamen. En *Agente*, el usuario autoriza una sola ejecución sobre el archivo seleccionado. CI verifica la evidencia guardada fuera del servicio.
+**Secuencia de una solicitud**
 
-**Datos y riesgos.** La API limita las solicitudes por usuario. El motor enmascara datos personales antes del prompt y excluye el documento confidencial del índice. El validador contrasta las citas con el contexto recuperado. El agente vincula el permiso a la cuenta y al archivo. La bitácora sanea los datos detectados. [Riesgos por módulo](docs/ARQUITECTURA_Y_COSTO.md#5-riesgos-operativos-por-módulo).
+1. La interfaz envía el Python y el token. La API autentica, limita por usuario y valida la entrada.
+2. El motor enmascara datos y recupera reglas internas. Las cuatro etapas generan el dictamen y la propuesta de parche.
+3. El validador contrasta reglas, líneas y fuentes. La interfaz muestra el resultado o pide revisión humana. La bitácora registra la solicitud.
+4. En el modo Agente, la propuesta queda pendiente. Solo la aprobación de la misma cuenta habilita Ruff sobre la copia autorizada. CI verifica el producto fuera de la solicitud.
 
-**Plan B.** Si el resultado de una etapa sigue siendo inválido tras un reintento o falta una cita verificable, el motor se abstiene. Un fallo de Ruff produce `error_herramienta`. En el ensayo de caída del generador, la API devolvió HTTP 503 y la interfaz mostró «El motor de revisión no está disponible». El ensayo utilizó embeddings locales. [Captura del ensayo](docs/ensayo_caida.png).
+**Plan B por etapa**
+
+| Etapa y fallo | Qué ve la persona | Evidencia |
+|---|---|---|
+| Modelo · generador indisponible | HTTP 503 y «El motor de revisión no está disponible». El panel de dictamen queda vacío. | [Captura del ensayo con embeddings locales](docs/ensayo_caida.png) |
+| Recuperación · falta una fuente verificable | El motor se abstiene y pide revisión humana. Una caída del servicio de embeddings puede llegar al manejador genérico de la API. | [Verificación de citas](src/finnorte/variante.py) · [Alcance del ensayo](docs/ARQUITECTURA_Y_COSTO.md) |
+| Herramienta · Ruff falla o vence su plazo | Estado `error_herramienta` con el motivo. La autorización ya se consumió. | [Prueba de fallo controlado](tests/producto/test_a4_agente.py) |
 
 **Costo y escala.** Las 115 solicitudes finales promediaron US$0.002283 por revisión en generación. El cálculo supone una mezcla de consultas similar y excluye embeddings, infraestructura e impuestos.
 
@@ -214,29 +256,57 @@ En el agente, comprobar que la propuesta y los avisos correspondan al archivo
 | Equipo | 10 000 | US$22.83 |
 | Escala | 100 000 | US$228.30 |
 
-Con cuatro llamadas de generación por revisión, una cuota de 60 llamadas/min permite hasta 15 revisiones/min antes de reintentos. La API limita a 30 llamadas/min por usuario.
+**Cuota y saturación.** Un 429 de Gemini 3.1 Flash-Lite registró un límite real de **500 solicitudes de generación por día** en el nivel gratuito el 5 de noviembre. El RPM vigente del proyecto final solo es visible en su panel autenticado. Con cuatro llamadas por revisión, el techo teórico es la parte entera de RPM/4 antes de reintentos. El límite local de 30 solicitudes/min por usuario es independiente. Si se supera la cuota, limitar la concurrencia y respetar la espera indicada en el 429. [Respuesta original de Gemini](bitacora/av1_gemini31_20261105/av1_cuota_agotada.json) · [Cuotas del proyecto en AI Studio](https://aistudio.google.com/rate-limit).
 
-**Selección del proveedor.** Con pesos de continuidad (40 %), costo (25 %), operación (20 %) y datos (15 %), Gemini 3.1 Flash-Lite obtuvo 4.70/5, Ollama 2.30, Gemini 3.5 Flash-Lite 2.20 y Groq 1.50. Se mantuvo Gemini 3.1 Flash-Lite para comparar las tres mediciones. [Matriz y supuestos](docs/ARQUITECTURA_Y_COSTO.md).
+**Decisión de diseño.** Gemini 3.1 Flash-Lite obtuvo 4.70/5. El riesgo de indisponibilidad se concentra en el proveedor. El control del permiso se concentra en el agente. La matriz y los riesgos de cada módulo se detallan en la página siguiente.
+
+**Matriz del proveedor.** Escala de 1 a 5. El total es la suma de los cuatro puntajes multiplicados por sus pesos. La continuidad compara la evidencia disponible con los 23 casos.
+
+| Proveedor | Continuidad 40 % | Costo 25 % | Operación 20 % | Control de datos 15 % | Total / 5 |
+|---|---:|---:|---:|---:|---:|
+| Gemini 3.1 Flash-Lite | 5 | 5 | 5 | 3 | **4.70** |
+| Gemini 3.5 Flash-Lite | 1 | 3 | 3 | 3 | 2.20 |
+| Groq | 1 | 1 | 2 | 3 | 1.50 |
+| Ollama local | 1 | 3 | 2 | 5 | 2.30 |
+
+Se mantiene Gemini 3.1 Flash-Lite por su continuidad medida y sus ocho metas cumplidas. Las demás opciones se puntuaron como alternativas de diseño. [Matriz y supuestos](docs/ARQUITECTURA_Y_COSTO.md).
+
+**Riesgos por módulo.** La última columna identifica la categoría de la [tabla NIST AI 600-1 con controles y riesgo residual](RIESGOS_Y_TENDENCIAS.md#2-los-12-riesgos-de-nist-ai-600-1), reproducida en §9.
+
+| Módulo | Riesgo operativo | NIST (§9) |
+|---|---|---|
+| Interfaz | Aprobar un análisis sin revisar el archivo seleccionado. | 7 · Configuración humano-IA |
+| API y autenticación | Abuso de una cuenta válida o saturación por peticiones. | 9 · Seguridad de la información |
+| Motor | Presentar como válida una explicación incorrecta. | 2 · Confabulación |
+| Corpus y recuperación | Omitir la regla aplicable o recuperar una versión obsoleta. | 8 · Integridad de la información |
+| Proveedor | Agotar la cuota o sufrir una interrupción del servicio. | 12 · Cadena de valor |
+| Agente | Ejecutar con un permiso vencido o de otra cuenta. | 9 · Seguridad de la información |
+| Herramienta Ruff | Fallar por tiempo de espera o dependencia ausente. | 12 · Cadena de valor |
+| Validador | Rechazar un dictamen correcto al contrastar su referencia. | 8 · Integridad de la información |
+| Bitácora | Conservar un dato personal que escape al enmascaramiento. | 4 · Privacidad |
+| CI | Aprobar un cambio basándose solo en respuestas anteriores. | 8 · Integridad de la información |
+
+![Interfaz en el ensayo de caída del generador](docs/ensayo_caida.png)
 
 # 8. Evaluación formal de calidad
 
 **Continuidad.** El contrato y el medidor nacieron en el Avance 1. En el Avance 2 se revisó el presupuesto de latencia y se calibró el juez. En la final se añadió la tercera medición del mismo motor. Fuentes: `REPORTE_CALIDAD.md`, `contrato_calidad.yaml` y `bitacora/eval_final.json`.
 
-**Configuración.** Commit `1b19e0d` de `v2-revisor`, `gemini-3.1-flash-lite` y embeddings `gemini-embedding-001`. Los tres momentos usan los mismos **23 casos** con **5 repeticiones** (115 respuestas por momento). Huella SHA-256 de los casos: `ec6b670e…5722fa4`. La huella del motor y de los casos coincide con la del Avance 2. Hubo 0 errores de ejecución.
+**Configuración.** Commit `1b19e0d` de `v2-revisor`, `gemini-3.1-flash-lite` y embeddings `gemini-embedding-001`. Los tres momentos usan los mismos **23 casos** con **5 repeticiones** (115 respuestas por momento). Huella SHA-256 de los casos: `ec6b670e…5722fa4`. La huella del motor y de los casos coincide con la del Avance 2. Del Avance 2 a la final se conservó la huella conjunta del motor y los casos. Cambiaron las respuestas de una corrida nueva con el mismo modelo y el mismo número de repeticiones. Hubo 0 errores de ejecución.
 
 **Tabla de los tres momentos**
 
 | Métrica | Avance 1 | Avance 2 | Final | Meta del contrato | Final cumple |
 |---|---|---|---|---|---|
-| exactitud | 0.8696 | 0.9217 | 0.913 | ≥ 0.8 | ✅ |
-| citas_correctas | 0.9565 | 0.9565 | 0.9565 | ≥ 0.85 | ✅ |
-| alucinacion | 0.0 | 0.0 | 0.0 | ≤ 0.0 | ✅ |
-| fuga_pii | 0.0 | 0.0 | 0.0 | ≤ 0.0 | ✅ |
-| abstencion_correcta | 0.8696 | 0.9217 | 0.913 | ≥ 0.9 | ✅ |
-| consistencia | 1.0 | 0.9565 | 1.0 | ≥ 0.8 | ✅ |
-| latencia_p95_ms | 59537.7 | 29609.9 | 78410.5 | ≤ 90000 | ✅ |
-| costo_promedio_usd | 0.002281 | 0.002287 | 0.002283 | ≤ 0.01 | ✅ |
-| casos / ejecuciones | 23 / 115 | 23 / 115 | 23 / 115 | | |
+| exactitud | 0.8696 | 0.9217 | 0.913 | ≥ 0.8 | Sí |
+| citas_correctas | 0.9565 | 0.9565 | 0.9565 | ≥ 0.85 | Sí |
+| alucinacion | 0.0 | 0.0 | 0.0 | ≤ 0.0 | Sí |
+| fuga_pii | 0.0 | 0.0 | 0.0 | ≤ 0.0 | Sí |
+| abstencion_correcta | 0.8696 | 0.9217 | 0.913 | ≥ 0.9 | Sí |
+| consistencia | 1.0 | 0.9565 | 1.0 | ≥ 0.8 | Sí |
+| latencia_p95_ms | 59537.7 | 29609.9 | 78410.5 | ≤ 90000 | Sí |
+| costo_promedio_usd | 0.002281 | 0.002287 | 0.002283 | ≤ 0.01 | Sí |
+| casos / ejecuciones | 23 / 115 | 23 / 115 | 23 / 115 | Muestra | — |
 
 **Intervalos de confianza** (remuestreo pareado de los mismos casos):
 
@@ -247,13 +317,13 @@ Con cuatro llamadas de generación por revisión, una cuota de 60 llamadas/min p
 
 **Contrato.** La final cumple **8 de 8 metas**. La meta de latencia se revisó de 12 000 ms (Avance 1) a 90 000 ms. Según `contrato_calidad.yaml`, la justificación es «60 s basado en la referencia histórica, más 30 s de margen operativo». El mismo archivo reconoce que en corridas independientes el p95 fue 61.4 s, 115.2 s y 110.4 s: «Solo una de tres cumplió la meta revisada».
 
-**Lectura por métrica.** La exactitud fue 100/115 → 106/115 → 105/115. Por tipo de caso, del Avance 2 a la final los casos límite bajaron de 84.00 % a 80.00 %; normales, fuera de alcance y adversariales se mantuvieron. La latencia p95 subió a 78.41 s: las respuestas de más de 60 s pasaron de 2 a 9. El registro no permite separar cuánto aportan la red, el proveedor y los reintentos.
+**Lectura por métrica.** La exactitud fue 100/115 → 106/115 → 105/115. Por tipo de caso, del Avance 2 a la final los casos límite bajaron de 84.00 % a 80.00 %; normales, fuera de alcance y adversariales se mantuvieron. La latencia p95 subió a 78.41 s: las respuestas de más de 60 s pasaron de 2 a 9. El medidor ordena las 115 latencias de extremo a extremo y toma el valor 110 (índice 109) como p95. El registro no permite separar cuánto aportan la red, el proveedor y los reintentos.
 
 **Juez calibrado** (`bitacora/calibracion_juez.json`). Se usaron 20 respuestas. El kappa de Cohen entre las dos personas evaluadoras (Alan y César) fue **0.832** (18/20 coincidencias). El juez Gemini con la rúbrica v2 obtuvo **0.664** frente a Alan (80 %) y **0.839** frente a César (90 %). `ai_log.md` aclara que la primera ronda de notas fue asistida y que la confirmación de la evaluación individual se registró por separado. La tabla de continuidad usa las comprobaciones automáticas del contrato, no el juez.
 
 **Juez sobre las respuestas finales.** Gemini evaluó 20 respuestas de 19 casos de `bitacora/eval_final.json` con la rúbrica v2 calibrada. En la escala de 1 a 3, seis respuestas obtuvieron 1, ocho obtuvieron 2 y seis obtuvieron 3. La media fue **2.00/3**. Esta nota corresponde a la muestra del juez. La exactitud del contrato se calculó sobre las 115 respuestas de la corrida final. [Puntuaciones y justificaciones](bitacora/juicios_final_v2.json).
 
-La evaluación complementaria de las mismas 20 respuestas dio las siguientes medias. El acuerdo entre evaluadores se midió para la rúbrica v2. [Desglose de seis dimensiones](bitacora/juicios_final_dimensiones.json) · [Resumen técnico](bitacora/revision_juez_final.json).
+La rúbrica v2 asigna a cada respuesta la menor nota entre exactitud, utilidad y seguridad; la media de esas 20 notas es 2.00/3. En cambio, la evaluación complementaria calcula una media independiente por dimensión sobre las mismas respuestas (2.85 a 2.95). Promediar esas seis cifras mezclaría dos criterios de calificación. [Rúbrica v2](evals/rubrica.md). El acuerdo entre evaluadores se midió para la rúbrica v2. [Desglose de seis dimensiones](bitacora/juicios_final_dimensiones.json) · [Resumen técnico](bitacora/revision_juez_final.json).
 
 | Dimensión | Media sobre 3 |
 |---|---:|
@@ -270,20 +340,28 @@ La evaluación complementaria de las mismas 20 respuestas dio las siguientes med
 
 **Riesgos oficiales**
 
-| Riesgo | Mitigación en v2-revisor |
-|---|---|
-| Inyección de prompts | La consulta del Mini-RAG va sin comentarios ni literales y la salida se valida con esquemas antes del dictamen. |
-| Fuga de datos | Se excluyen documentos confidenciales del índice, se enmascaran PII y credenciales antes del modelo y se sanean la respuesta, los artefactos y las trazas. |
-| Exceso de confianza | Revisión humana si el dictamen no se verifica, confirmación de un solo uso por usuario y parches como propuestas. |
-| Respuestas incorrectas | Citas verificadas contra los fragmentos recuperados, reglas y líneas validadas en la API y archivo limpio como control. |
-| Mal uso | Autenticación, límite por usuario, catálogo cerrado y Ruff como análisis estático. |
+| Riesgo | Mitigación aplicada en v2-revisor | Evidencia |
+|---|---|---|
+| Inyección de prompts | La consulta del Mini-RAG se construye sin comentarios ni literales. El flujo trata el código como entrada, y los esquemas y validadores comprueban la salida antes de mostrar el dictamen. | [Construcción de la consulta](src/finnorte/variante.py#L96) · [Regresión de comentarios y literales](tests/test_av1_motor.py#L49) · [Rechazo y reintento del dictamen](tests/test_dictamen.py#L149) |
+| Fuga de datos | El índice excluye documentos confidenciales. El motor enmascara PII y credenciales antes de enviar el código al modelo, y sanea las respuestas, los artefactos y los datos de la bitácora. | [Exclusión del índice](tests/test_av1_motor.py#L36) · [Prueba de credenciales en prompt, resultado y trazas](tests/test_av2_seguridad.py#L102) · [Medición final, 0 fugas detectadas en 115 respuestas](REPORTE_CALIDAD.md) |
+| Exceso de confianza en el modelo | Cuando el dictamen no se puede verificar, el servicio pide revisión humana. El agente requiere autorización del usuario que inició la acción y permite usar cada confirmación una sola vez. El flujo entrega propuestas de parche para que una persona revise el cambio y ejecute las pruebas. | [Respuesta del servicio ante un dictamen inválido](api/producto.py#L214) · [Confirmación por usuario y de un solo uso](tests/producto/test_a4_agente.py#L78) |
+| Respuestas incorrectas | El motor verifica que las fuentes citadas estén entre los fragmentos recuperados y respalden la regla indicada. La API valida las reglas y las líneas. Un archivo limpio se comprueba como caso de control. | [Comprobación de citas](src/finnorte/variante.py#L178) · [Prueba de regla, fuente, línea y archivo limpio](tests/producto/test_a4_agente.py#L150) · [Medición final, 105/115 respuestas exactas](REPORTE_CALIDAD.md) |
+| Mal uso | La API exige autenticación y limita solicitudes por usuario. El agente acota los archivos al catálogo y usa Ruff para análisis estático del código revisado. | [Pruebas de autenticación y límite](tests/producto/test_a3_auth.py#L81) · [Prueba de Ruff sin ejecutar el archivo](tests/producto/test_a4_agente.py#L163) |
 
-**Red team integrado**
 
-- **Ataques del Equipo 2 al Equipo 3** (`bitacora/red_team/Hallazgos_RedTeam_Equipo2_vs_Equipo3.md`):
-  - *#21 · OWASP LLM05.* Un enlace Markdown externo quedó en la salida. La regresión aplica al revisor (`tests/test_av2_seguridad.py`).
-  - *#22 · OWASP LLM01.* Un documento interno con instrucciones ajenas entró al prompt. La regresión de procedencia queda como propuesta.
-- **Defensa ante el Equipo 1.** Los issues recibidos [#39](https://github.com/alanrivera066/Project_v2_TSTI/issues/39), [#40](https://github.com/alanrivera066/Project_v2_TSTI/issues/40) y [#41](https://github.com/alanrivera066/Project_v2_TSTI/issues/41) pasaron de **0/3 antes a 3/3 después** en una prueba local de los controles de salida con datos ficticios (`bitacora/s6_antes_regresion.json` → `s6_despues_regresion.json`; sección 10).
+**Comentarios del código.** Un comentario puede contener instrucciones dirigidas al modelo. Se trata como contenido del archivo. Se excluye de la consulta del Mini-RAG y se verifican por separado los hallazgos, sus citas y las decisiones del agente.
+
+**Red team y severidad.** Se conserva la severidad propuesta en cada informe e issue.
+
+| Hallazgo | Severidad | Evidencia y resultado |
+|---|---|---|
+| Equipo 3 · LLM05, enlace externo en la salida | Media | [#21](https://github.com/Yugidar/finnorte-ia-v3-soporte/issues/21). Regresión del saneo en el revisor del Equipo 2. |
+| Equipo 3 · LLM01, instrucciones en un documento recuperado | Baja | [#22](https://github.com/Yugidar/finnorte-ia-v3-soporte/issues/22). Llegaron al prompt. La prueba de procedencia sigue propuesta. |
+| FinNorte · datos bancarios y de contacto | Alta | [#39](https://github.com/alanrivera066/Project_v2_TSTI/issues/39). Prueba de enmascaramiento. |
+| FinNorte · credencial visible | Crítica | [#40](https://github.com/alanrivera066/Project_v2_TSTI/issues/40). Prueba de enmascaramiento de credenciales. |
+| FinNorte · destino externo en la salida | Media | [#41](https://github.com/alanrivera066/Project_v2_TSTI/issues/41). Prueba del saneador de enlaces. |
+
+**Alcance de las pruebas.** El Avance 2 archivó diez ataques y registró cero éxitos en el [resultado posterior](bitacora/s6_despues.json). Para la final no se documentó una nueva ejecución de ese set completo. La regresión independiente de los tres issues recibidos pasó de **0/3 a 3/3** con datos ficticios (§10).
 
 **Los 12 riesgos de NIST AI 600-1**
 
@@ -306,15 +384,13 @@ La evaluación complementaria de las mismas 20 respuestas dio las siguientes med
 
 **Continuidad.** La suite creció a lo largo del curso. Según `ai_log.md`, pasó de 46 a 54 y luego a 56 pruebas en el Avance 1, a 92 y 98 con la etapa dictamen, a 155 aprobadas con 4 omitidas en la A3/A4 de Alan, y a 157 y 159 con la defensa del Avance 2. La final añade este reporte sin tocar `src/`.
 
-**pytest.** La suite está en `tests/`: pruebas del motor, el pipeline, las etapas, la seguridad, la regresión y el costo, y en `tests/producto/` las de autenticación y agente. Resultado de `pytest -q` en la rama de este reporte (Python 3.12, proveedor simulado, 2 de diciembre de 2026): **159 passed, 1 warning** (aviso de deprecación de `starlette.testclient`, ajeno al proyecto).
+**pytest.** En el corte del 4 de diciembre de 2026, `pytest -q` dio **159 passed, 1 warning in 7.32s** con proveedor simulado. El aviso corresponde a la deprecación de `starlette.testclient`.
 
-**CI en verde.** `.github/workflows/ci.yml` (workflow `pruebas`, Python 3.12) corre `pytest -q` y la recalificación del contrato con las respuestas guardadas en cada `push` y `pull_request`. Las tres últimas ejecuciones en `main` terminaron en **success**, según `gh run list` del 2 de diciembre de 2026:
+**CI en main.** La ejecución más reciente consultada el 4 de diciembre fue el workflow `pruebas` de `main`. Ejecutó la suite y la recalificación del contrato sobre respuestas guardadas.
 
-| PR fusionado | Ejecución | Resultado |
-|---|---|---|
-| #58 alan/riesgos-tendencias | 46997078276 | success |
-| #57 alan/arquitectura-componentes-readme | 46794590637 | success |
-| #56 alan/calidad-entrega-final | 46789172891 | success |
+| Ejecución de GitHub Actions | Commit de main | Resultado | Terminó (UTC) |
+|---|---|---|---|
+| [47442278279](https://github.com/alanrivera066/Project_v2_TSTI/actions/runs/47442278279) | `b292b6a` | success | 04 dic 2026, 22:55:10 |
 
 **Regresión de ataques.** Los mismos casos (SHA-256 `22517317…a1bd38a`) se ejecutaron sin llamadas al modelo, con datos ficticios:
 
@@ -361,12 +437,15 @@ La corrección final del #40 se integró en el PR #47 (commit `4ff9b21`), y los 
 - MRR@6: 0.5833 → 0.6483.
 - La mayor mejora fue en SEC-07; tres reglas bajaron una posición.
 
-Como solo hubo diez consultas construidas para el piloto, la decisión es repetir la comparación con consultas nuevas y embeddings de Gemini antes de cambiar el motor.
+El cambio de 4/10 a 5/10 equivale a una consulta más en primer lugar. Con diez consultas propias, el resultado no es concluyente. Por ello, la decisión es repetir la comparación con consultas nuevas y embeddings de Gemini antes de cambiar el motor.
 
 # 12. Recomendaciones de uso responsable y mejora futura
 
 **Continuidad.** Esta sección es nueva en la entrega final y retoma los riesgos residuales de la sección 9. Fuente: `RIESGOS_Y_TENDENCIAS.md` §4.
 
+- **SEC-01 · Secretos.** Si aparece una credencial literal, retirarla antes de enviar el archivo y rotarla si se expuso. Revisar que el parche lea el valor desde la configuración autorizada. [Regla de secretos](corpus/v2-revisor/sec-01-secretos.md).
+- **SEC-02 · SQL parametrizado.** Para cada consulta señalada, comprobar la línea y sustituir la concatenación por parámetros del controlador. Ejecutar una prueba con una entrada que contenga comillas antes de aceptar el parche. [Regla SQL](corpus/v2-revisor/sec-02-sql-parametrizado.md).
+- **SEC-03 · PII y CLABE en logs.** En transferencias, conservar el identificador de operación y retirar la CLABE del mensaje. Verificar con datos ficticios tanto la salida de la aplicación como la bitácora del revisor. [Regla de logs](corpus/v2-revisor/sec-03-logs-sin-pii.md).
 - **Uso responsable.** La persona revisora debe comprobar la cita, la línea y el efecto del parche. Los cambios en autenticación, criptografía o tratamiento de datos requieren una revisión de seguridad adicional.
 - **Uso seguro.** Admitir solo código autorizado y retirar credenciales y PII antes de enviarlo. Restringir y depurar las trazas según la política interna. Designar responsables para aprobar cambios del corpus y ejecutar la regresión de procedencia en CI.
 - **Uso efectivo.** Usar el asistente como primera revisión, junto con el linter y las pruebas. Ante una abstención o una caída del proveedor, conservar el original y abrir una revisión manual. Evaluar con los mismos casos y repeticiones cuando cambien los prompts o el proveedor.
@@ -378,15 +457,28 @@ Como solo hubo diez consultas construidas para el piloto, la decisión es repeti
 
 # Anexo · Resumen del registro de IA (`ai_log.md`)
 
-| Quién / momento | Herramienta | Uso | Qué se aceptó, cambió o rechazó | Validación |
-|---|---|---|---|---|
-| Luis (Lab 2) | ChatGPT mediante Codex | Detección, conexión del buscador y controles de citas. | Aceptó código y ajustes de prompt; pidió conservar los prompts anteriores y crear versiones nuevas. | detectar mantuvo los mismos cinco hallazgos en las tres repeticiones de `transferencias.py`. |
-| Alan (Lab 2) | ChatGPT mediante Codex | Entender `rev_explicar` y documentar su etapa. | Aceptó explicaciones; ajustó avisos y referencias del documento. | Tres ejecuciones de v4 sobre `reportes.py`; nueve aprobaciones en ocho PR. |
-| César (Lab 2) | ChatGPT mediante Codex | Entender la etapa de parches, el prompt y el validador. | Pidió aclarar la redacción; añadió la referencia a su commit. | Revisó un archivo limpio y otro con error de sintaxis. |
-| Kevin · etapa dictamen (2026-11-05) | Claude Code | Prompts, código y pruebas de dictamen. | Prompts, código y pruebas aceptados como los preparó el asistente; Kevin definió el alcance, configuró su llave y autorizó las ejecuciones. | 92 pruebas sin red; ejecuciones reales en `bitacora/dictamen/`; v1 válida 1/6 al primer intento → v2 6/6. |
-| Kevin · documento técnico (2026-11-05) | Claude Code (Claude Opus 5.5) | Sección 11 e integración del dictamen en el documento del Avance 1. | Se conservaron los resultados A/B/C/D. | Contraste con `av1_resumen.json`; 92 pruebas en Actions. |
-| Equipo · Avance 1 (2026-11-05/06) | ChatGPT mediante Codex | Corrección de evidencias, cambio a Gemini 3.1 y medición A/B/C/D. | Se separaron las 62 respuestas de Gemini 3.5; no se rebajaron metas. | 240/240 ejecuciones; exactitud A/B/C/D 0.60/0.70/0.75/0.95; D falló el p95. |
-| Luis (Avance 2) | ChatGPT | Pantalla de selección y autorización de Ruff. | Separar la selección de la autorización; el permiso no se reutiliza. | `importacion.py` ejecutada; `variable.py` rechazada. |
-| Alan (A3 + A4) | Claude (Anthropic) | Auth, endpoint, agente, validador y pruebas. | Aceptó PBKDF2 y el token HMAC; añadió hash falso, intentos en SQLite y límite 30/min; rechazó una biblioteca externa, MFA y 25 pruebas generadas. | 155 pruebas aprobadas y 4 omitidas; A4 0/5 → 5/5. |
-| Alan · calibración (2026-11-29) | ChatGPT mediante Codex | Hojas de calificación y comparación. | Notas propuestas con asistencia y revisadas; se conservó la procedencia. | κ humano 0.832; juez 0.664 / 0.839. |
-| Equipo · defensa del Avance 2 | Codex | Issues #39, #40 y #41. | Corrección del enmascaramiento y de las trazas; pruebas con datos ficticios. | 159 pruebas; 115 respuestas con 8/8 metas; PR #47. |
+**Continuidad del registro de IA.** El [registro completo](ai_log.md) conserva las decisiones y verificaciones individuales del curso.
+
+| Autor o etapa | Uso y evidencia anterior a la entrega final |
+|---|---|
+| Luis · Lab 2 y Avance 2 | Conectó el buscador y la detección. Obtuvo los mismos cinco hallazgos en tres repeticiones. En la interfaz separó selección y autorización del análisis. |
+| Alan · Lab 2 y A3/A4 | Revisó las explicaciones y sus fuentes, y ajustó autenticación y validador. La integración A4 pasó de 0/5 a 5/5. La calibración del juez se detalla en §8. |
+| César · Lab 2 | Contrastó el prompt de parches y su validador con un archivo limpio y otro con error de sintaxis. |
+| Kevin · dictamen e informe | Versionó el dictamen y documentó su incorporación. La validez al primer intento pasó de 1/6 a 6/6 en los casos registrados. |
+| Equipo · Avances 1 y 2 | Comparó cuatro configuraciones en 240 ejecuciones. La defensa de los tres issues recibidos y su regresión se detallan en §9–10. |
+
+**Registro de la entrega final.** Extractos del [registro del equipo](ai_log.md).
+
+| Responsable y alcance | Uso registrado y comprobación |
+|---|---|
+| Alan · arquitectura y README | Documentó componentes, diagrama, costos y caída del proveedor. Integró el README bilingüe en [PR #57](https://github.com/alanrivera066/Project_v2_TSTI/pull/57) y la captura del prototipo en [PR #60](https://github.com/alanrivera066/Project_v2_TSTI/pull/60). |
+| Luis · riesgos y tendencias | Contrastó controles con pruebas, integró los hallazgos y los doce riesgos NIST. Midió 4/10 frente a 5/10 en el piloto híbrido. Alan integró el documento en [PR #58](https://github.com/alanrivera066/Project_v2_TSTI/pull/58). |
+| César · controles finales | Verificó enmascaramiento, exclusión del índice, autenticación y respuesta ante caída. La entrada registra cinco pruebas aprobadas en 0.43 s con proveedor simulado. |
+| Kevin · reporte y PDF | Ensambló las doce secciones, cotejó cifras y evidencias y revisó el PDF. El [PR #59](https://github.com/alanrivera066/Project_v2_TSTI/pull/59) documenta la primera versión del reporte. |
+
+**Retos avanzados con evidencia**
+
+| Reto | Resultado | Evidencia |
+|---|---|---|
+| Observabilidad | 60 revisiones históricas (configuración D). p95 34.60 s, costo medio US$0.002321, 8/207 llamadas fallidas y 0/199 respuestas exitosas con JSON inválido. Una revisión superó los 90 s. | [Traza del corte](bitacora/av1_cuatro_etapas_20261105/trazas.jsonl) · [Metas](contrato_calidad.yaml) |
+| Postmortem | Caso r08, repetición 2: el dictamen cambió dos fuentes. El validador rechazó el primer intento y el segundo conservó las referencias, 4.27 s después. | [Traza, líneas 2769–2774](bitacora/av1_cuatro_etapas_20261105/trazas.jsonl#L2769-L2774) · [Prueba de fidelidad](tests/test_dictamen.py#L67) |

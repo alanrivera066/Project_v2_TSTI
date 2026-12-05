@@ -49,7 +49,9 @@ Avance 1, Avance 2 y Final usaron 23 casos y cinco repeticiones por caso. En el 
 
 El flujo enmascara los datos personales que reconoce, excluye documentos confidenciales del índice y verifica que cada cita corresponda al contexto recuperado. Ruff analiza el archivo autorizado después de la confirmación. El ensayo de indisponibilidad de Gemini mostró un mensaje de error en la interfaz y devolvió HTTP 503. [Controles probados](tests/test_av2_seguridad.py) · [Regresión de defensa](bitacora/s6_despues_regresion.json) · [Ensayo de caída](docs/ARQUITECTURA_Y_COSTO.md#4-plan-b-por-etapa)
 
-La sección de tendencias se entrega por separado, con los experimentos y criterios del equipo. [Alcance en la guía de la entrega final](https://github.com/CyberProf-tecmi/lsca2318-curso/blob/main/proyecto/entrega_final/MANUAL_ENTREGA_FINAL.md)
+**Radar del equipo.** Estamos probando RAG avanzado. Para futuras revisiones evaluamos agentes, modelos de razonamiento y modelos pequeños. Mantenemos en vigilancia la multimodalidad porque el dictamen necesita citar líneas exactas del archivo Python.
+
+En un piloto de 10 consultas, una por regla, comparamos la búsqueda vectorial con una búsqueda híbrida que añade BM25. La regla correcta apareció en primer lugar en **4/10 consultas con búsqueda vectorial y 5/10 con búsqueda híbrida**. El MRR@6 subió de **0.5833 a 0.6483**. Antes de cambiar el motor, repetiremos la comparación con consultas nuevas y embeddings de Gemini. [Radar y resultados por regla](RIESGOS_Y_TENDENCIAS.md)
 
 ### Habilidades demostradas
 
@@ -72,6 +74,10 @@ La sección de tendencias se entrega por separado, con los experimentos y criter
 Alan Mauricio Rivera Garza obtuvo la insignia **AWS Academy Graduate – Generative AI Foundations**, acreditación de formación de la A5. [Insignia en Credly](https://www.credly.com/badges/0bd0c0d7-f102-4e2e-b1f8-c2f8f42ab836)
 
 Kevin Adrian Morales Palomo obtuvo la insignia **AWS Academy Graduate – Generative AI Foundations**, acreditación de formación de la A5. [Insignia en Credly](https://www.credly.com/badges/a0476a56-49d1-4860-9f02-d825e9e1824e/public_url)
+
+César Eduardo Valdez Pinto obtuvo la insignia **AWS Academy Graduate – Generative AI Foundations** en la A5. [Insignia en Credly](https://www.credly.com/badges/cf897c30-ad35-429a-acc4-cdb1b09e8f6e/public_url)
+
+Luis Alfonso Juárez Amaro obtuvo la insignia **AWS Academy Graduate – Generative AI Foundations** en la A5. [Insignia en Credly](https://www.credly.com/badges/d44db3ce-7e21-4a1d-8c33-80a88605bd9e/public_url)
 
 ## English
 
@@ -116,7 +122,9 @@ The accuracy difference from Milestone 2 was −0.009. Its 95% confidence interv
 
 The workflow masks recognized personal data, excludes confidential documents from the index and checks citations against retrieved sources. Ruff processes the authorized file after confirmation. In the Gemini outage trial the API returned HTTP 503 and the interface displayed a readable error. [Privacy tests](tests/test_av2_seguridad.py) · [Defensive regression](bitacora/s6_despues_regresion.json) · [Outage trial](docs/ARQUITECTURA_Y_COSTO.md#4-plan-b-por-etapa)
 
-The team submits the technology radar and its experiments in the separate trends section. [Final delivery guide](https://github.com/CyberProf-tecmi/lsca2318-curso/blob/main/proyecto/entrega_final/MANUAL_ENTREGA_FINAL.md)
+**Team radar.** We are testing advanced RAG and evaluating agents, reasoning models and small models for future reviews. We are monitoring multimodal input because each finding must cite an exact line in the Python file.
+
+In a pilot with 10 queries, one per rule, we compared vector search with hybrid search that adds BM25. The correct rule ranked first for **4/10 queries with vector search and 5/10 with hybrid search**. MRR@6 rose from **0.5833 to 0.6483**. Before changing the reviewer, we will repeat the comparison with new queries and Gemini embeddings. [Radar and per-rule results](RIESGOS_Y_TENDENCIAS.md)
 
 ### Skills demonstrated
 
